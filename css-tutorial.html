@@ -1,0 +1,3584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete CSS Tutorial - All At-Rules, Selectors & Properties</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Navigation Bar */
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .back-to-html {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        .back-to-html:hover {
+            opacity: 0.9;
+            color: white !important;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header Section */
+        .tutorial-header {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .tutorial-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tutorial-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #667eea;
+            display: inline-block;
+        }
+        
+        .category-subtitle {
+            font-size: 1.5rem;
+            color: #764ba2;
+            margin: 2rem 0 1rem;
+        }
+        
+        /* Grid for items */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Item Cards */
+        .item-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .item-name {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .item-desc {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .item-example {
+            background: #2d2d2d;
+            color: #a8ff60;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .demo-box {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tag {
+            color: #ff6b6b;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .property-group {
+            margin-bottom: 2rem;
+        }
+        
+        /* Table Styles */
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .property-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .property-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .property-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        /* Live Demo Sections */
+        .live-demo {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+        }
+        
+        /* Pseudo-class Demo */
+        .pseudo-demo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .pseudo-demo button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pseudo-demo button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .pseudo-demo input:focus {
+            outline: 3px solid #ff6b6b;
+        }
+        
+        /* Animation Demo */
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .animated-box {
+            animation: slideIn 1s ease;
+            background: #667eea;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        /* Grid Demo */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+        
+        .grid-item {
+            background: #764ba2;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* Flex Demo */
+        .flex-demo {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .flex-item {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            flex: 1 1 200px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-logo">CSS Mastery</div>
+            <div class="nav-links">
+                <a href="#at-rules">At-Rules</a>
+                <a href="#selectors">Selectors</a>
+                <a href="#properties">Properties</a>
+                <a href="#pseudo">Pseudo</a>
+                <a href="html-tutorial.html" class="back-to-html">← Back to HTML Tutorial</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="tutorial-header">
+            <h1>🎨 Complete CSS Tutorial</h1>
+            <p>Every CSS At-Rule, Selector, Pseudo-class, Pseudo-element, and Property explained with examples</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">At-Rules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">Selectors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Properties</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. AT-RULES SECTION -->
+        <section id="at-rules" class="category-card">
+            <h2 class="category-title">📜 1. CSS At-Rules (@rules)</h2>
+            <p class="item-desc">At-rules are instructions to CSS that start with an @ symbol. They control behavior, import files, define animations, and more.</p>
+            
+            <h3 class="category-subtitle">General & Conditional At-Rules</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@import</div>
+                    <div class="item-desc">Imports an external stylesheet into the current CSS file.</div>
+                    <div class="item-example">@import url('styles.css');<br>@import 'print.css' print;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media</div>
+                    <div class="item-desc">Applies styles based on media query results (screen size, orientation, etc.).</div>
+                    <div class="item-example">@media (max-width: 768px) {<br>    body { font-size: 14px; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@supports</div>
+                    <div class="item-desc">Applies styles if the browser supports a specific CSS feature.</div>
+                    <div class="item-example">@supports (display: grid) {<br>    .container { display: grid; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@container</div>
+                    <div class="item-desc">Applies styles based on a containing element's size or styles.</div>
+                    <div class="item-example">@container (min-width: 500px) {<br>    .card { padding: 2rem; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@layer</div>
+                    <div class="item-desc">Declares a cascade layer to control specificity and order.</div>
+                    <div class="item-example">@layer reset, base, components;<br>@layer base {<br>    button { padding: 1rem; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@scope</div>
+                    <div class="item-desc">Applies styles to a specific subtree of the document (Experimental).</div>
+                    <div class="item-example">@scope (.card) {<br>    h2 { color: blue; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@starting-style</div>
+                    <div class="item-desc">Defines styles for elements before they are rendered.</div>
+                    <div class="item-example">@starting-style {<br>    .modal { opacity: 0; }<br>}</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Font & Typography At-Rules</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@font-face</div>
+                    <div class="item-desc">Defines custom fonts to be downloaded and used.</div>
+                    <div class="item-example">@font-face {<br>    font-family: 'MyFont';<br>    src: url('myfont.woff2');<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@font-feature-values</div>
+                    <div class="item-desc">Allows using common names for font-specific features.</div>
+                    <div class="item-example">@font-feature-values Font Name {<br>    @styleset { nice-style: 1; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@font-palette-values</div>
+                    <div class="item-desc">Customizes color palettes for multi-color fonts.</div>
+                    <div class="item-example">@font-palette-values --dark {<br>    font-family: 'ColorFont';<br>    base-palette: 1;<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@counter-style</div>
+                    <div class="item-desc">Defines custom list item counter styles.</div>
+                    <div class="item-example">@counter-style circled-digits {<br>    system: fixed;<br>    symbols: ① ② ③;<br>}</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Animation & Layout At-Rules</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@keyframes</div>
+                    <div class="item-desc">Defines the steps in a CSS animation sequence.</div>
+                    <div class="item-example">@keyframes slide {<br>    0% { left: 0; }<br>    100% { left: 100px; }<br>}</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@position-try</div>
+                    <div class="item-desc">Defines fallback positions for anchor-positioned elements (Experimental).</div>
+                    <div class="item-example">@position-try --bottom {<br>    top: auto; bottom: 100%;<br>}</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@view-transition</div>
+                    <div class="item-desc">Opts the page into cross-document view transitions (Experimental).</div>
+                    <div class="item-example">@view-transition {<br>    navigation: auto;<br>}</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Page & Print At-Rules</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@page</div>
+                    <div class="item-desc">Modifies styles when the document is printed.</div>
+                    <div class="item-example">@page {<br>    margin: 2cm;<br>    size: A4;<br>}</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@page :first</div>
+                    <div class="item-desc">Styles the first page when printing.</div>
+                    <div class="item-example">@page :first {<br>    margin-top: 5cm;<br>}</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Other At-Rules</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@charset</div>
+                    <div class="item-desc">Defines the character encoding for the stylesheet.</div>
+                    <div class="item-example">@charset "UTF-8";</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@namespace</div>
+                    <div class="item-desc">Declares an XML namespace for selectors.</div>
+                    <div class="item-example">@namespace svg "http://www.w3.org/2000/svg";</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@color-profile</div>
+                    <div class="item-desc">Defines a color profile for use in color functions.</div>
+                    <div class="item-example">@color-profile --swop5c {<br>    src: url('swop5c.icc');<br>}</div>
+                </div>
+                <div class="item-card">
+                    <div class="item-name">@property</div>
+                    <div class="item-desc">Registers a custom CSS property with type checking.</div>
+                    <div class="item-example">@property --my-color {<br>    syntax: '&lt;color&gt;';<br>    inherits: false;<br>    initial-value: red;<br>}</div>
+                </div>
+            </div>
+            
+            <!-- Live Demo for At-Rules -->
+            <div class="live-demo">
+                <h4>🎯 Live @keyframes Demo</h4>
+                <div class="animated-box">
+                    This box slides in using @keyframes animation!
+                </div>
+                <p><small>CSS: @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }</small></p>
+            </div>
+        </section>
+
+        <!-- 2. SELECTORS SECTION -->
+        <section id="selectors" class="category-card">
+            <h2 class="category-title">🎯 2. CSS Selectors</h2>
+            <p class="item-desc">Selectors are patterns used to select the HTML elements you want to style.</p>
+            
+            <h3 class="category-subtitle">Basic Selectors</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">* (Universal)</div>
+                    <div class="item-desc">Selects all elements on the page.</div>
+                    <div class="item-example">* { margin: 0; padding: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">element (Type)</div>
+                    <div class="item-desc">Selects all elements of a given type.</div>
+                    <div class="item-example">p { color: blue; }<br>div { background: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">.class (Class)</div>
+                    <div class="item-desc">Selects all elements with the specified class.</div>
+                    <div class="item-example">.highlight { background: yellow; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">#id (ID)</div>
+                    <div class="item-desc">Selects a single element with the specified ID.</div>
+                    <div class="item-example">#header { font-size: 24px; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attribute]</div>
+                    <div class="item-desc">Selects elements based on attribute presence.</div>
+                    <div class="item-example">[disabled] { opacity: 0.5; }<br>[type="text"] { border: 1px solid; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Attribute Selectors</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">[attr=value]</div>
+                    <div class="item-desc">Selects elements with exact attribute value.</div>
+                    <div class="item-example">[target="_blank"] { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr~=value]</div>
+                    <div class="item-desc">Selects if attribute contains value in space-separated list.</div>
+                    <div class="item-example">[class~="logo"] { border: none; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr|=value]</div>
+                    <div class="item-desc">Selects if attribute starts with value followed by hyphen.</div>
+                    <div class="item-example">[lang|="en"] { quotes: "«" "»"; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr^=value]</div>
+                    <div class="item-desc">Selects if attribute starts with value.</div>
+                    <div class="item-example">[href^="https"] { color: green; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr$=value]</div>
+                    <div class="item-desc">Selects if attribute ends with value.</div>
+                    <div class="item-example">[src$=".png"] { border: 1px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr*=value]</div>
+                    <div class="item-desc">Selects if attribute contains value anywhere.</div>
+                    <div class="item-example">[class*="btn"] { cursor: pointer; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr operator value i]</div>
+                    <div class="item-desc">Case-insensitive attribute matching.</div>
+                    <div class="item-example">[type="submit" i] { background: blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">[attr operator value s]</div>
+                    <div class="item-desc">Case-sensitive attribute matching.</div>
+                    <div class="item-example">[type="Submit" s] { color: red; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Combinators</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">A B (Descendant)</div>
+                    <div class="item-desc">Selects B that is anywhere inside A.</div>
+                    <div class="item-example">div p { color: blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">A > B (Child)</div>
+                    <div class="item-desc">Selects B that is a direct child of A.</div>
+                    <div class="item-example">ul > li { list-style: square; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">A + B (Adjacent Sibling)</div>
+                    <div class="item-desc">Selects B that is immediately after A.</div>
+                    <div class="item-example">h2 + p { margin-top: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">A ~ B (General Sibling)</div>
+                    <div class="item-desc">Selects all B elements after A.</div>
+                    <div class="item-example">h2 ~ p { color: gray; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">A || B (Column)</div>
+                    <div class="item-desc">Selects B that belongs to column A (Experimental).</div>
+                    <div class="item-example">col.selected || td { background: yellow; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Pseudo-classes - Interactive States</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">:hover</div>
+                    <div class="item-desc">When mouse is over the element.</div>
+                    <div class="item-example">button:hover { background: darkblue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:active</div>
+                    <div class="item-desc">When element is being activated (clicked).</div>
+                    <div class="item-example">a:active { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:focus</div>
+                    <div class="item-desc">When element has focus (e.g., input selected).</div>
+                    <div class="item-example">input:focus { outline: 2px solid blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:focus-visible</div>
+                    <div class="item-desc">When element has focus and browser shows focus ring.</div>
+                    <div class="item-example">button:focus-visible { outline: 3px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:focus-within</div>
+                    <div class="item-desc">When element or its children have focus.</div>
+                    <div class="item-example">form:focus-within { box-shadow: 0 0 5px; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:link</div>
+                    <div class="item-desc">Unvisited links.</div>
+                    <div class="item-example">a:link { color: blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:visited</div>
+                    <div class="item-desc">Visited links.</div>
+                    <div class="item-example">a:visited { color: purple; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:target</div>
+                    <div class="item-desc">Element whose ID matches current URL fragment.</div>
+                    <div class="item-example">:target { background: yellow; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Pseudo-classes - Structural/Positional</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">:first-child</div>
+                    <div class="item-desc">Element that is the first child of its parent.</div>
+                    <div class="item-example">li:first-child { font-weight: bold; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:last-child</div>
+                    <div class="item-desc">Element that is the last child of its parent.</div>
+                    <div class="item-example">li:last-child { border: none; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:only-child</div>
+                    <div class="item-desc">Element that is the only child of its parent.</div>
+                    <div class="item-example">p:only-child { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:first-of-type</div>
+                    <div class="item-desc">First element of its type among siblings.</div>
+                    <div class="item-example">p:first-of-type { font-size: 1.2em; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:last-of-type</div>
+                    <div class="item-desc">Last element of its type among siblings.</div>
+                    <div class="item-example">p:last-of-type { margin-bottom: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:only-of-type</div>
+                    <div class="item-desc">Only element of its type among siblings.</div>
+                    <div class="item-example">img:only-of-type { border-radius: 50%; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:nth-child(n)</div>
+                    <div class="item-desc">Elements based on their position among siblings.</div>
+                    <div class="item-example">li:nth-child(odd) { background: gray; }<br>li:nth-child(3n) { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:nth-last-child(n)</div>
+                    <div class="item-desc">Same as nth-child but counts from the end.</div>
+                    <div class="item-example">li:nth-last-child(2) { border-bottom: 2px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:nth-of-type(n)</div>
+                    <div class="item-desc">Elements based on position among same-type siblings.</div>
+                    <div class="item-example">p:nth-of-type(2) { text-indent: 20px; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:nth-last-of-type(n)</div>
+                    <div class="item-desc">Same as nth-of-type but counts from the end.</div>
+                    <div class="item-example">p:nth-last-of-type(1) { margin-bottom: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:empty</div>
+                    <div class="item-desc">Elements with no children.</div>
+                    <div class="item-example">div:empty { display: none; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:root</div>
+                    <div class="item-desc">Root element of the document (html).</div>
+                    <div class="item-example">:root { --main-color: blue; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Pseudo-classes - Form State</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">:enabled</div>
+                    <div class="item-desc">Form elements that are enabled.</div>
+                    <div class="item-example">input:enabled { background: white; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:disabled</div>
+                    <div class="item-desc">Form elements that are disabled.</div>
+                    <div class="item-example">input:disabled { background: #eee; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:checked</div>
+                    <div class="item-desc">Checked radio buttons or checkboxes.</div>
+                    <div class="item-example">input:checked + label { font-weight: bold; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:indeterminate</div>
+                    <div class="item-desc">Checkbox in indeterminate state.</div>
+                    <div class="item-example">:indeterminate { opacity: 0.5; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:default</div>
+                    <div class="item-desc">Default form element (e.g., default button).</div>
+                    <div class="item-example">button:default { border: 2px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:valid</div>
+                    <div class="item-desc">Form elements with valid content.</div>
+                    <div class="item-example">input:valid { border-color: green; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:invalid</div>
+                    <div class="item-desc">Form elements with invalid content.</div>
+                    <div class="item-example">input:invalid { border-color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:in-range</div>
+                    <div class="item-desc">Number input within range.</div>
+                    <div class="item-example">input:in-range { background: green; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:out-of-range</div>
+                    <div class="item-desc">Number input outside range.</div>
+                    <div class="item-example">input:out-of-range { background: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:required</div>
+                    <div class="item-desc">Required form elements.</div>
+                    <div class="item-example">:required { border-left: 3px solid orange; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:optional</div>
+                    <div class="item-desc">Optional form elements.</div>
+                    <div class="item-example">:optional { border-left: 3px solid gray; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:read-only</div>
+                    <div class="item-desc">Read-only form elements.</div>
+                    <div class="item-example">:read-only { background: #f0f0f0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:read-write</div>
+                    <div class="item-desc">Editable form elements.</div>
+                    <div class="item-example">:read-write { background: white; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:placeholder-shown</div>
+                    <div class="item-desc">Input showing placeholder text.</div>
+                    <div class="item-example">:placeholder-shown { border-color: silver; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:autofill</div>
+                    <div class="item-desc">Browser-autofilled form fields.</div>
+                    <div class="item-example">input:autofill { background: lightyellow; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Functional Pseudo-classes</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">:is()</div>
+                    <div class="item-desc">Matches any selector in the list.</div>
+                    <div class="item-example">:is(section, article, aside) h1 { color: blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:where()</div>
+                    <div class="item-desc">Same as :is() but with zero specificity.</div>
+                    <div class="item-example">:where(h1, h2, h3) { margin: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:not()</div>
+                    <div class="item-desc">Elements that do not match the selector.</div>
+                    <div class="item-example">input:not([type="submit"]) { border: 1px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:has()</div>
+                    <div class="item-desc">Parent element containing certain child.</div>
+                    <div class="item-example">figure:has(figcaption) { border: 1px solid; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:lang()</div>
+                    <div class="item-desc">Elements with specific language.</div>
+                    <div class="item-example">p:lang(fr) { quotes: '«' '»'; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">:dir()</div>
+                    <div class="item-desc">Elements with specific text direction.</div>
+                    <div class="item-example">:dir(rtl) { text-align: right; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Pseudo-elements (::)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">::before</div>
+                    <div class="item-desc">Inserts content before an element.</div>
+                    <div class="item-example">.note::before { content: "⚠️ "; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::after</div>
+                    <div class="item-desc">Inserts content after an element.</div>
+                    <div class="item-example">a::after { content: " (" attr(href) ")"; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::first-letter</div>
+                    <div class="item-desc">Styles the first letter of an element.</div>
+                    <div class="item-example">p::first-letter { font-size: 200%; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::first-line</div>
+                    <div class="item-desc">Styles the first line of an element.</div>
+                    <div class="item-example">p::first-line { font-variant: small-caps; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::selection</div>
+                    <div class="item-desc">Styles text selected by the user.</div>
+                    <div class="item-example">::selection { background: yellow; color: black; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::placeholder</div>
+                    <div class="item-desc">Styles placeholder text in inputs.</div>
+                    <div class="item-example">input::placeholder { color: gray; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::marker</div>
+                    <div class="item-desc">Styles list item markers (bullets/numbers).</div>
+                    <div class="item-example">li::marker { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::backdrop</div>
+                    <div class="item-desc">Background behind fullscreen elements.</div>
+                    <div class="item-example">video::backdrop { background: black; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::file-selector-button</div>
+                    <div class="item-desc">Styles file input button.</div>
+                    <div class="item-example">input[type="file"]::file-selector-button { background: blue; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::cue</div>
+                    <div class="item-desc">Styles WebVTT captions.</div>
+                    <div class="item-example">::cue { color: white; background: black; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::slotted()</div>
+                    <div class="item-desc">Styles slotted content in web components.</div>
+                    <div class="item-example">::slotted(span) { font-weight: bold; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::part()</div>
+                    <div class="item-desc">Styles shadow DOM parts.</div>
+                    <div class="item-example">my-component::part(button) { background: blue; }</div>
+                </div>
+            </div>
+            
+            <!-- Live Demo for Pseudo-classes -->
+            <div class="live-demo">
+                <h4>🎯 Live Pseudo-classes Demo</h4>
+                <div class="pseudo-demo">
+                    <button>Hover over me</button>
+                    <button>Click me (active)</button>
+                    <input type="text" placeholder="Focus on me">
+                    <input type="checkbox" id="check"><label for="check"> Check me (:checked)</label>
+                </div>
+                <p><small>:hover, :active, :focus, :checked in action</small></p>
+            </div>
+        </section>
+
+        <!-- 3. CSS PROPERTIES SECTION -->
+        <section id="properties" class="category-card">
+            <h2 class="category-title">🎨 3. CSS Properties</h2>
+            <p class="item-desc">Properties define what aspect of the selected elements you want to change. Here are the most important ones categorized.</p>
+            
+            <h3 class="category-subtitle">Layout & Positioning</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">display</div>
+                    <div class="item-desc">Specifies how an element is displayed.</div>
+                    <div class="item-example">display: block; | inline; | inline-block; | flex; | grid; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">position</div>
+                    <div class="item-desc">Sets positioning method for an element.</div>
+                    <div class="item-example">position: static; | relative; | absolute; | fixed; | sticky;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">top / right / bottom / left</div>
+                    <div class="item-desc">Specifies offset for positioned elements.</div>
+                    <div class="item-example">position: absolute; top: 10px; left: 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">z-index</div>
+                    <div class="item-desc">Sets stack order of positioned elements.</div>
+                    <div class="item-example">z-index: 100; /* Higher number appears on top */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">float</div>
+                    <div class="item-desc">Specifies whether an element should float.</div>
+                    <div class="item-example">float: left; | right; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">clear</div>
+                    <div class="item-desc">Specifies what can float beside an element.</div>
+                    <div class="item-example">clear: left; | right; | both; | none;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Flexbox Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">flex-direction</div>
+                    <div class="item-desc">Defines direction of flex items.</div>
+                    <div class="item-example">flex-direction: row; | column; | row-reverse; | column-reverse;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex-wrap</div>
+                    <div class="item-desc">Specifies whether flex items should wrap.</div>
+                    <div class="item-example">flex-wrap: nowrap; | wrap; | wrap-reverse;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex-flow</div>
+                    <div class="item-desc">Shorthand for flex-direction and flex-wrap.</div>
+                    <div class="item-example">flex-flow: row wrap;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">justify-content</div>
+                    <div class="item-desc">Aligns items horizontally (main axis).</div>
+                    <div class="item-example">justify-content: flex-start; | center; | space-between; | space-around;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">align-items</div>
+                    <div class="item-desc">Aligns items vertically (cross axis).</div>
+                    <div class="item-example">align-items: stretch; | center; | flex-start; | flex-end;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">align-content</div>
+                    <div class="item-desc">Aligns multi-line flex content.</div>
+                    <div class="item-example">align-content: space-between; | center; | stretch;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">align-self</div>
+                    <div class="item-desc">Overrides align-items for specific item.</div>
+                    <div class="item-example">align-self: center; | flex-end; | stretch;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex-grow</div>
+                    <div class="item-desc">Defines how much item can grow.</div>
+                    <div class="item-example">flex-grow: 1; /* Takes up remaining space */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex-shrink</div>
+                    <div class="item-desc">Defines how much item can shrink.</div>
+                    <div class="item-example">flex-shrink: 0; /* Prevents shrinking */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex-basis</div>
+                    <div class="item-desc">Defines default size of item.</div>
+                    <div class="item-example">flex-basis: 200px; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">flex</div>
+                    <div class="item-desc">Shorthand for flex-grow, flex-shrink, flex-basis.</div>
+                    <div class="item-example">flex: 1 1 200px; | flex: 1; | flex: auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">gap / row-gap / column-gap</div>
+                    <div class="item-desc">Sets gaps between flex/grid items.</div>
+                    <div class="item-example">gap: 1rem; | row-gap: 10px; column-gap: 20px;</div>
+                </div>
+            </div>
+            
+            <div class="live-demo">
+                <h4>🎯 Live Flexbox Demo</h4>
+                <div class="flex-demo">
+                    <div class="flex-item">Flex Item 1</div>
+                    <div class="flex-item">Flex Item 2</div>
+                    <div class="flex-item">Flex Item 3</div>
+                    <div class="flex-item">Flex Item 4</div>
+                </div>
+                <p><small>display: flex; gap: 1rem; flex: 1 1 200px;</small></p>
+            </div>
+            
+            <h3 class="category-subtitle">Grid Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">grid-template-columns</div>
+                    <div class="item-desc">Defines columns in a grid.</div>
+                    <div class="item-example">grid-template-columns: 1fr 2fr 1fr; | repeat(3, 1fr);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-template-rows</div>
+                    <div class="item-desc">Defines rows in a grid.</div>
+                    <div class="item-example">grid-template-rows: 100px auto 100px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-template-areas</div>
+                    <div class="item-desc">Defines named grid areas.</div>
+                    <div class="item-example">grid-template-areas: "header header" "sidebar main" "footer footer";</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-template</div>
+                    <div class="item-desc">Shorthand for grid-template-rows/columns.</div>
+                    <div class="item-example">grid-template: 100px 1fr / 200px 1fr;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-column / grid-row</div>
+                    <div class="item-desc">Places grid items by line numbers.</div>
+                    <div class="item-example">grid-column: 1 / 3; | grid-row: 1 / span 2;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-area</div>
+                    <div class="item-desc">Assigns item to grid area or specifies position.</div>
+                    <div class="item-example">grid-area: header; | grid-area: 1 / 1 / 3 / 3;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">justify-items</div>
+                    <div class="item-desc">Aligns grid items horizontally within cells.</div>
+                    <div class="item-example">justify-items: start; | center; | end; | stretch;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">align-items</div>
+                    <div class="item-desc">Aligns grid items vertically within cells.</div>
+                    <div class="item-example">align-items: start; | center; | end; | stretch;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">justify-content</div>
+                    <div class="item-desc">Aligns the entire grid horizontally.</div>
+                    <div class="item-example">justify-content: center; | space-between; | start;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">align-content</div>
+                    <div class="item-desc">Aligns the entire grid vertically.</div>
+                    <div class="item-example">align-content: center; | space-around; | end;</div>
+                </div>
+            </div>
+            
+            <div class="live-demo">
+                <h4>🎯 Live Grid Demo</h4>
+                <div class="grid-demo">
+                    <div class="grid-item">1</div>
+                    <div class="grid-item">2</div>
+                    <div class="grid-item">3</div>
+                    <div class="grid-item">4</div>
+                    <div class="grid-item">5</div>
+                    <div class="grid-item">6</div>
+                </div>
+                <p><small>display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));</small></p>
+            </div>
+            
+            <h3 class="category-subtitle">Box Model Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">width / height</div>
+                    <div class="item-desc">Sets width/height of an element.</div>
+                    <div class="item-example">width: 200px; | height: 50%; | max-width: 100%;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">min-width / min-height</div>
+                    <div class="item-desc">Sets minimum width/height.</div>
+                    <div class="item-example">min-width: 100px; | min-height: 50vh;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">max-width / max-height</div>
+                    <div class="item-desc">Sets maximum width/height.</div>
+                    <div class="item-example">max-width: 800px; | max-height: 90vh;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">margin</div>
+                    <div class="item-desc">Sets outer spacing around element.</div>
+                    <div class="item-example">margin: 10px; | margin: 5px 10px; | margin: 0 auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">padding</div>
+                    <div class="item-desc">Sets inner spacing within element.</div>
+                    <div class="item-example">padding: 1rem; | padding: 10px 20px 5px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border</div>
+                    <div class="item-desc">Shorthand for border width, style, color.</div>
+                    <div class="item-example">border: 1px solid black; | border: 2px dashed red;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-radius</div>
+                    <div class="item-desc">Rounds the corners of an element.</div>
+                    <div class="item-example">border-radius: 5px; | border-radius: 50%; /* Circle */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">box-sizing</div>
+                    <div class="item-desc">How width/height is calculated.</div>
+                    <div class="item-example">box-sizing: content-box; | border-box; /* Includes padding/border in width */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overflow</div>
+                    <div class="item-desc">Handles content that overflows its box.</div>
+                    <div class="item-example">overflow: visible; | hidden; | scroll; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overflow-x / overflow-y</div>
+                    <div class="item-desc">Handles overflow in specific direction.</div>
+                    <div class="item-example">overflow-x: scroll; overflow-y: hidden;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Typography Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">font-family</div>
+                    <div class="item-desc">Specifies font for text.</div>
+                    <div class="item-example">font-family: Arial, sans-serif; | 'Times New Roman', serif;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-size</div>
+                    <div class="item-desc">Sets size of font.</div>
+                    <div class="item-example">font-size: 16px; | 1.2rem; | 100%; | large;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-weight</div>
+                    <div class="item-desc">Sets boldness of font.</div>
+                    <div class="item-example">font-weight: normal; | bold; | 400; | 700;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-style</div>
+                    <div class="item-desc">Sets font style (italic, normal).</div>
+                    <div class="item-example">font-style: normal; | italic; | oblique;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-variant</div>
+                    <div class="item-desc">Controls font variations.</div>
+                    <div class="item-example">font-variant: small-caps; | normal;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font</div>
+                    <div class="item-desc">Shorthand for font properties.</div>
+                    <div class="item-example">font: italic bold 16px/1.5 Arial, sans-serif;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">color</div>
+                    <div class="item-desc">Sets text color.</div>
+                    <div class="item-example">color: red; | #ff0000; | rgb(255,0,0); | hsl(0,100%,50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">line-height</div>
+                    <div class="item-desc">Sets space between lines.</div>
+                    <div class="item-example">line-height: 1.5; | 20px; | normal;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">letter-spacing</div>
+                    <div class="item-desc">Space between characters.</div>
+                    <div class="item-example">letter-spacing: 1px; | -0.5px; | normal;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">word-spacing</div>
+                    <div class="item-desc">Space between words.</div>
+                    <div class="item-example">word-spacing: 3px; | normal;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-align</div>
+                    <div class="item-desc">Horizontal text alignment.</div>
+                    <div class="item-example">text-align: left; | right; | center; | justify;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-decoration</div>
+                    <div class="item-desc">Adds decoration to text.</div>
+                    <div class="item-example">text-decoration: underline; | overline; | line-through; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-transform</div>
+                    <div class="item-desc">Changes text case.</div>
+                    <div class="item-example">text-transform: uppercase; | lowercase; | capitalize; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-indent</div>
+                    <div class="item-desc">Indents first line of text.</div>
+                    <div class="item-example">text-indent: 20px; | 2em;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-shadow</div>
+                    <div class="item-desc">Adds shadow to text.</div>
+                    <div class="item-example">text-shadow: 2px 2px 4px rgba(0,0,0,0.3);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">white-space</div>
+                    <div class="item-desc">Handles whitespace inside element.</div>
+                    <div class="item-example">white-space: normal; | nowrap; | pre; | pre-wrap;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">word-break</div>
+                    <div class="item-desc">How words break at line ends.</div>
+                    <div class="item-example">word-break: normal; | break-all; | keep-all;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overflow-wrap</div>
+                    <div class="item-desc">Allows long words to break.</div>
+                    <div class="item-example">overflow-wrap: normal; | break-word;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Background Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">background-color</div>
+                    <div class="item-desc">Sets background color.</div>
+                    <div class="item-example">background-color: blue; | rgba(0,0,255,0.5);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-image</div>
+                    <div class="item-desc">Sets background image(s).</div>
+                    <div class="item-example">background-image: url('image.jpg'); | linear-gradient(red, blue);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-repeat</div>
+                    <div class="item-desc">How background image repeats.</div>
+                    <div class="item-example">background-repeat: repeat; | no-repeat; | repeat-x; | repeat-y;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-position</div>
+                    <div class="item-desc">Starting position of background.</div>
+                    <div class="item-example">background-position: center; | top left; | 50% 50%;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-size</div>
+                    <div class="item-desc">Size of background image.</div>
+                    <div class="item-example">background-size: cover; | contain; | 100% auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-attachment</div>
+                    <div class="item-desc">Whether background scrolls with page.</div>
+                    <div class="item-example">background-attachment: scroll; | fixed; | local;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-clip</div>
+                    <div class="item-desc">Area background extends to.</div>
+                    <div class="item-example">background-clip: border-box; | padding-box; | text;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background-origin</div>
+                    <div class="item-desc">Positioning area for background.</div>
+                    <div class="item-example">background-origin: border-box; | padding-box; | content-box;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">background</div>
+                    <div class="item-desc">Shorthand for all background properties.</div>
+                    <div class="item-example">background: #fff url('img.jpg') no-repeat center/cover;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Border & Outline Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">border-width</div>
+                    <div class="item-desc">Width of border.</div>
+                    <div class="item-example">border-width: 2px; | thin | medium | thick;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-style</div>
+                    <div class="item-desc">Style of border.</div>
+                    <div class="item-example">border-style: solid; | dashed; | dotted; | double; | groove; | ridge; | inset; | outset; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-color</div>
+                    <div class="item-desc">Color of border.</div>
+                    <div class="item-example">border-color: red; | #ff0000;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-top / right / bottom / left</div>
+                    <div class="item-desc">Sets specific side borders.</div>
+                    <div class="item-example">border-top: 2px solid black;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-image</div>
+                    <div class="item-desc">Uses image as border.</div>
+                    <div class="item-example">border-image: url('border.png') 30 round;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">outline</div>
+                    <div class="item-desc">Line outside border (doesn't affect layout).</div>
+                    <div class="item-example">outline: 2px solid red; | outline: none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">outline-offset</div>
+                    <div class="item-desc">Space between outline and border.</div>
+                    <div class="item-example">outline-offset: 5px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">box-shadow</div>
+                    <div class="item-desc">Adds shadow to element.</div>
+                    <div class="item-example">box-shadow: 5px 5px 10px rgba(0,0,0,0.3); | inset 0 0 5px black;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Color & Opacity</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">color</div>
+                    <div class="item-desc">Text color.</div>
+                    <div class="item-example">color: red; | #00ff00; | rgb(0,0,255); | hsl(240,100%,50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">opacity</div>
+                    <div class="item-desc">Transparency of entire element.</div>
+                    <div class="item-example">opacity: 0.5; | 1; | 0; /* 0=invisible, 1=opaque */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">accent-color</div>
+                    <div class="item-desc">Color of form controls (checkboxes, radios).</div>
+                    <div class="item-example">accent-color: blue;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">caret-color</div>
+                    <div class="item-desc">Color of cursor in inputs.</div>
+                    <div class="item-example">caret-color: red;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Animation & Transition</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">transition</div>
+                    <div class="item-desc">Smoothly changes property values.</div>
+                    <div class="item-example">transition: all 0.3s ease; | background-color 0.5s linear;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transition-property</div>
+                    <div class="item-desc">Which properties to transition.</div>
+                    <div class="item-example">transition-property: opacity, transform;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transition-duration</div>
+                    <div class="item-desc">How long transition takes.</div>
+                    <div class="item-example">transition-duration: 0.3s; | 200ms;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transition-timing-function</div>
+                    <div class="item-desc">Speed curve of transition.</div>
+                    <div class="item-example">transition-timing-function: ease; | linear; | ease-in; | ease-out; | ease-in-out; | cubic-bezier(0.1, 0.7, 1.0, 0.1);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transition-delay</div>
+                    <div class="item-desc">Delay before transition starts.</div>
+                    <div class="item-example">transition-delay: 0.1s;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation</div>
+                    <div class="item-desc">Shorthand for all animation properties.</div>
+                    <div class="item-example">animation: slideIn 1s ease-in-out 0.5s infinite alternate;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-name</div>
+                    <div class="item-desc">Name of @keyframes animation.</div>
+                    <div class="item-example">animation-name: slideIn;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-duration</div>
+                    <div class="item-desc">How long animation takes.</div>
+                    <div class="item-example">animation-duration: 2s;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-timing-function</div>
+                    <div class="item-desc">Speed curve of animation.</div>
+                    <div class="item-example">animation-timing-function: ease; | steps(4, end);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-delay</div>
+                    <div class="item-desc">Delay before animation starts.</div>
+                    <div class="item-example">animation-delay: 0.5s;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-iteration-count</div>
+                    <div class="item-desc">How many times animation repeats.</div>
+                    <div class="item-example">animation-iteration-count: 3; | infinite;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-direction</div>
+                    <div class="item-desc">Whether animation reverses.</div>
+                    <div class="item-example">animation-direction: normal; | reverse; | alternate; | alternate-reverse;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-fill-mode</div>
+                    <div class="item-desc">Styles before/after animation.</div>
+                    <div class="item-example">animation-fill-mode: forwards; | backwards; | both;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-play-state</div>
+                    <div class="item-desc">Pause or run animation.</div>
+                    <div class="item-example">animation-play-state: running; | paused;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Transform & Effects</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">transform</div>
+                    <div class="item-desc">Applies 2D/3D transformations.</div>
+                    <div class="item-example">transform: rotate(45deg); | scale(1.5); | translate(10px, 20px); | skew(10deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transform-origin</div>
+                    <div class="item-desc">Sets origin for transformations.</div>
+                    <div class="item-example">transform-origin: center; | top left; | 50% 50%;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">transform-style</div>
+                    <div class="item-desc">How nested elements are rendered in 3D.</div>
+                    <div class="item-example">transform-style: flat; | preserve-3d;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">perspective</div>
+                    <div class="item-desc">Sets perspective for 3D transforms.</div>
+                    <div class="item-example">perspective: 500px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">perspective-origin</div>
+                    <div class="item-desc">Vanishing point for 3D.</div>
+                    <div class="item-example">perspective-origin: center; | top;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">backface-visibility</div>
+                    <div class="item-desc">Shows/hides back face in 3D.</div>
+                    <div class="item-example">backface-visibility: visible; | hidden;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">filter</div>
+                    <div class="item-desc">Applies visual effects like blur.</div>
+                    <div class="item-example">filter: blur(5px); | brightness(150%); | contrast(200%); | grayscale(100%); | drop-shadow(5px 5px 5px black);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">backdrop-filter</div>
+                    <div class="item-desc">Applies filter to area behind element.</div>
+                    <div class="item-example">backdrop-filter: blur(10px); | brightness(0.5);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">List Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">list-style-type</div>
+                    <div class="item-desc">Sets marker style for lists.</div>
+                    <div class="item-example">list-style-type: disc; | circle; | square; | decimal; | lower-roman; | upper-alpha; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">list-style-position</div>
+                    <div class="item-desc">Position of list markers.</div>
+                    <div class="item-example">list-style-position: inside; | outside;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">list-style-image</div>
+                    <div class="item-desc">Uses image as list marker.</div>
+                    <div class="item-example">list-style-image: url('bullet.png');</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">list-style</div>
+                    <div class="item-desc">Shorthand for list properties.</div>
+                    <div class="item-example">list-style: square inside;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Table Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">border-collapse</div>
+                    <div class="item-desc">Whether table borders collapse.</div>
+                    <div class="item-example">border-collapse: collapse; | separate;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-spacing</div>
+                    <div class="item-desc">Space between table cells.</div>
+                    <div class="item-example">border-spacing: 2px; | 5px 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">caption-side</div>
+                    <div class="item-desc">Position of table caption.</div>
+                    <div class="item-example">caption-side: top; | bottom;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">empty-cells</div>
+                    <div class="item-desc">Show/hide borders of empty cells.</div>
+                    <div class="item-example">empty-cells: show; | hide;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">table-layout</div>
+                    <div class="item-desc">Algorithm for table layout.</div>
+                    <div class="item-example">table-layout: auto; | fixed;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">UI & Miscellaneous Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">cursor</div>
+                    <div class="item-desc">Mouse cursor style.</div>
+                    <div class="item-example">cursor: pointer; | default; | help; | wait; | crosshair; | grab; | zoom-in;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">resize</div>
+                    <div class="item-desc">Whether element can be resized.</div>
+                    <div class="item-example">resize: none; | both; | horizontal; | vertical;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-behavior</div>
+                    <div class="item-desc">Smooth or auto scrolling.</div>
+                    <div class="item-example">scroll-behavior: smooth; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">user-select</div>
+                    <div class="item-desc">Whether text can be selected.</div>
+                    <div class="item-example">user-select: none; | text; | all; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">pointer-events</div>
+                    <div class="item-desc">Whether element reacts to pointer.</div>
+                    <div class="item-example">pointer-events: none; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">visibility</div>
+                    <div class="item-desc">Visibility of element (still occupies space).</div>
+                    <div class="item-example">visibility: visible; | hidden; | collapse;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">content</div>
+                    <div class="item-desc">Used with ::before/::after to insert content.</div>
+                    <div class="item-example">content: "→ "; | url('icon.svg'); | attr(href); | counter(my-counter);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">quotes</div>
+                    <div class="item-desc">Sets quotation marks.</div>
+                    <div class="item-example">quotes: "«" "»" "‹" "›";</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">counter-increment / counter-reset</div>
+                    <div class="item-desc">Creates automatic numbering.</div>
+                    <div class="item-example">counter-increment: section; | counter-reset: subsection;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">object-fit</div>
+                    <div class="item-desc">How img/video fits its container.</div>
+                    <div class="item-example">object-fit: cover; | contain; | fill; | scale-down; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">object-position</div>
+                    <div class="item-desc">Position of replaced content.</div>
+                    <div class="item-example">object-position: center; | top left;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">aspect-ratio</div>
+                    <div class="item-desc">Sets preferred aspect ratio.</div>
+                    <div class="item-example">aspect-ratio: 16/9; | 1;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">isolation</div>
+                    <div class="item-desc">Creates new stacking context.</div>
+                    <div class="item-example">isolation: isolate; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mix-blend-mode</div>
+                    <div class="item-desc">How element blends with background.</div>
+                    <div class="item-example">mix-blend-mode: multiply; | screen; | overlay; | darken; | lighten; | color-dodge;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">opacity</div>
+                    <div class="item-desc">Transparency level.</div>
+                    <div class="item-example">opacity: 0.5;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Custom Properties (CSS Variables)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">--custom-property</div>
+                    <div class="item-desc">User-defined CSS variables.</div>
+                    <div class="item-example">:root { --primary-color: blue; }<br>.element { color: var(--primary-color); }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">var()</div>
+                    <div class="item-desc">Uses custom property value.</div>
+                    <div class="item-example">color: var(--primary-color, red); /* red is fallback */</div>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>Note:</strong> This list includes the most commonly used CSS properties. There are over 500 standard properties in total, including many experimental and browser-specific ones. The ones shown here cover 95% of use cases.
+            </div>
+        </section>
+
+        <!-- 4. CSS UNITS SECTION -->
+        <section class="category-card">
+            <h2 class="category-title">📏 4. CSS Units</h2>
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>px</td>
+                        <td>Absolute</td>
+                        <td>Pixels (1px = 1/96th of 1 inch)</td>
+                        <td>font-size: 16px;</td>
+                    </tr>
+                    <tr>
+                        <td>pt</td>
+                        <td>Absolute</td>
+                        <td>Points (1pt = 1/72 of 1 inch)</td>
+                        <td>font-size: 12pt;</td>
+                    </tr>
+                    <tr>
+                        <td>pc</td>
+                        <td>Absolute</td>
+                        <td>Picas (1pc = 12pt)</td>
+                        <td>width: 5pc;</td>
+                    </tr>
+                    <tr>
+                        <td>cm</td>
+                        <td>Absolute</td>
+                        <td>Centimeters</td>
+                        <td>margin: 2cm;</td>
+                    </tr>
+                    <tr>
+                        <td>mm</td>
+                        <td>Absolute</td>
+                        <td>Millimeters</td>
+                        <td>padding: 10mm;</td>
+                    </tr>
+                    <tr>
+                        <td>in</td>
+                        <td>Absolute</td>
+                        <td>Inches</td>
+                        <td>width: 3in;</td>
+                    </tr>
+                    <tr>
+                        <td>%</td>
+                        <td>Relative</td>
+                        <td>Percentage of parent element</td>
+                        <td>width: 50%;</td>
+                    </tr>
+                    <tr>
+                        <td>em</td>
+                        <td>Relative</td>
+                        <td>Relative to parent's font-size</td>
+                        <td>padding: 2em;</td>
+                    </tr>
+                    <tr>
+                        <td>rem</td>
+                        <td>Relative</td>
+                        <td>Relative to root (html) font-size</td>
+                        <td>margin: 1.5rem;</td>
+                    </tr>
+                    <tr>
+                        <td>vw</td>
+                        <td>Relative</td>
+                        <td>1% of viewport width</td>
+                        <td>width: 50vw;</td>
+                    </tr>
+                    <tr>
+                        <td>vh</td>
+                        <td>Relative</td>
+                        <td>1% of viewport height</td>
+                        <td>height: 100vh;</td>
+                    </tr>
+                    <tr>
+                        <td>vmin</td>
+                        <td>Relative</td>
+                        <td>1% of viewport's smaller dimension</td>
+                        <td>font-size: 5vmin;</td>
+                    </tr>
+                    <tr>
+                        <td>vmax</td>
+                        <td>Relative</td>
+                        <td>1% of viewport's larger dimension</td>
+                        <td>width: 50vmax;</td>
+                    </tr>
+                    <tr>
+                        <td>ch</td>
+                        <td>Relative</td>
+                        <td>Width of "0" character in current font</td>
+                        <td>width: 30ch;</td>
+                    </tr>
+                    <tr>
+                        <td>ex</td>
+                        <td>Relative</td>
+                        <td>Height of "x" character in current font</td>
+                        <td>height: 5ex;</td>
+                    </tr>
+                    <tr>
+                        <td>fr</td>
+                        <td>Grid</td>
+                        <td>Fraction of available space in grid</td>
+                        <td>grid-template-columns: 1fr 2fr;</td>
+                    </tr>
+                    <tr>
+                        <td>deg</td>
+                        <td>Angle</td>
+                        <td>Degrees (0-360)</td>
+                        <td>transform: rotate(45deg);</td>
+                    </tr>
+                    <tr>
+                        <td>rad</td>
+                        <td>Angle</td>
+                        <td>Radians</td>
+                        <td>transform: rotate(1.57rad);</td>
+                    </tr>
+                    <tr>
+                        <td>grad</td>
+                        <td>Angle</td>
+                        <td>Gradians (400 in full circle)</td>
+                        <td>transform: rotate(100grad);</td>
+                    </tr>
+                    <tr>
+                        <td>turn</td>
+                        <td>Angle</td>
+                        <td>Turns (1 turn = 360deg)</td>
+                        <td>transform: rotate(0.5turn);</td>
+                    </tr>
+                    <tr>
+                        <td>s</td>
+                        <td>Time</td>
+                        <td>Seconds</td>
+                        <td>transition-duration: 2s;</td>
+                    </tr>
+                    <tr>
+                        <td>ms</td>
+                        <td>Time</td>
+                        <td>Milliseconds</td>
+                        <td>transition-duration: 200ms;</td>
+                    </tr>
+                    <tr>
+                        <td>Hz</td>
+                        <td>Frequency</td>
+                        <td>Hertz</td>
+                        <td>Not commonly used in web</td>
+                    </tr>
+                    <tr>
+                        <td>kHz</td>
+                        <td>Frequency</td>
+                        <td>Kilohertz</td>
+                        <td>Not commonly used in web</td>
+                    </tr>
+                    <tr>
+                        <td>dpi</td>
+                        <td>Resolution</td>
+                        <td>Dots per inch</td>
+                        <td>@media (min-resolution: 300dpi)</td>
+                    </tr>
+                    <tr>
+                        <td>dpcm</td>
+                        <td>Resolution</td>
+                        <td>Dots per cm</td>
+                        <td>@media (min-resolution: 118dpcm)</td>
+                    </tr>
+                    <tr>
+                        <td>dppx</td>
+                        <td>Resolution</td>
+                        <td>Dots per pixel</td>
+                        <td>@media (min-resolution: 2dppx) /* Retina */</td>
+                    </tr>
+                    <tr>
+                        <td>Q</td>
+                        <td>Absolute</td>
+                        <td>Quarter-millimeters (1Q = 1/40th of 1cm)</td>
+                        <td>width: 40Q;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 5. CSS FUNCTIONS SECTION -->
+        <section class="category-card">
+            <h2 class="category-title">🔧 5. CSS Functions</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">calc()</div>
+                    <div class="item-desc">Performs calculations.</div>
+                    <div class="item-example">width: calc(100% - 40px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">min() / max()</div>
+                    <div class="item-desc">Uses smallest/largest value.</div>
+                    <div class="item-example">width: min(100%, 800px);<br>font-size: max(16px, 5vw);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">clamp()</div>
+                    <div class="item-desc">Clamps value between min and max.</div>
+                    <div class="item-example">font-size: clamp(16px, 5vw, 32px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">var()</div>
+                    <div class="item-desc">Uses custom property.</div>
+                    <div class="item-example">color: var(--primary-color);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">rgb() / rgba()</div>
+                    <div class="item-desc">Defines RGB colors.</div>
+                    <div class="item-example">color: rgb(255, 0, 0);<br>background: rgba(0,0,0,0.5);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hsl() / hsla()</div>
+                    <div class="item-desc">Defines HSL colors.</div>
+                    <div class="item-example">color: hsl(120, 100%, 50%);<br>background: hsla(240,100%,50%,0.3);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">linear-gradient()</div>
+                    <div class="item-desc">Creates linear gradient.</div>
+                    <div class="item-example">background: linear-gradient(red, blue);<br>background: linear-gradient(45deg, #f00, #00f);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">radial-gradient()</div>
+                    <div class="item-desc">Creates radial gradient.</div>
+                    <div class="item-example">background: radial-gradient(circle, red, blue);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">conic-gradient()</div>
+                    <div class="item-desc">Creates conic gradient.</div>
+                    <div class="item-example">background: conic-gradient(red, yellow, green);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">repeating-linear-gradient()</div>
+                    <div class="item-desc">Repeating linear gradient.</div>
+                    <div class="item-example">background: repeating-linear-gradient(45deg, #fff, #ccc 10px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">repeating-radial-gradient()</div>
+                    <div class="item-desc">Repeating radial gradient.</div>
+                    <div class="item-example">background: repeating-radial-gradient(circle, #fff, #ccc 10px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">url()</div>
+                    <div class="item-desc">References external resource.</div>
+                    <div class="item-example">background-image: url('image.jpg');</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">attr()</div>
+                    <div class="item-desc">Uses HTML attribute value.</div>
+                    <div class="item-example">content: attr(data-tooltip);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">counter() / counters()</div>
+                    <div class="item-desc">Uses counter values.</div>
+                    <div class="item-example">content: counter(section) ".";<br>content: counters(item, ".");</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">translate() / translateX() / translateY()</div>
+                    <div class="item-desc">Moves element.</div>
+                    <div class="item-example">transform: translate(10px, 20px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scale() / scaleX() / scaleY()</div>
+                    <div class="item-desc">Scales element.</div>
+                    <div class="item-example">transform: scale(1.5);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">rotate() / rotateX() / rotateY()</div>
+                    <div class="item-desc">Rotates element.</div>
+                    <div class="item-example">transform: rotate(45deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">skew() / skewX() / skewY()</div>
+                    <div class="item-desc">Skews element.</div>
+                    <div class="item-example">transform: skew(10deg, 5deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">matrix() / matrix3d()</div>
+                    <div class="item-desc">Combines transforms via matrix.</div>
+                    <div class="item-example">transform: matrix(1, -0.3, 0, 1, 0, 0);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">perspective()</div>
+                    <div class="item-desc">Adds perspective to element.</div>
+                    <div class="item-example">transform: perspective(500px) rotateX(45deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">blur()</div>
+                    <div class="item-desc">Applies blur filter.</div>
+                    <div class="item-example">filter: blur(5px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">brightness()</div>
+                    <div class="item-desc">Adjusts brightness.</div>
+                    <div class="item-example">filter: brightness(150%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">contrast()</div>
+                    <div class="item-desc">Adjusts contrast.</div>
+                    <div class="item-example">filter: contrast(200%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grayscale()</div>
+                    <div class="item-desc">Converts to grayscale.</div>
+                    <div class="item-example">filter: grayscale(100%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hue-rotate()</div>
+                    <div class="item-desc">Rotates hue.</div>
+                    <div class="item-example">filter: hue-rotate(90deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">invert()</div>
+                    <div class="item-desc">Inverts colors.</div>
+                    <div class="item-example">filter: invert(100%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">opacity()</div>
+                    <div class="item-desc">Adjusts opacity.</div>
+                    <div class="item-example">filter: opacity(50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">saturate()</div>
+                    <div class="item-desc">Adjusts saturation.</div>
+                    <div class="item-example">filter: saturate(300%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">sepia()</div>
+                    <div class="item-desc">Applies sepia tone.</div>
+                    <div class="item-example">filter: sepia(100%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">drop-shadow()</div>
+                    <div class="item-desc">Applies drop shadow.</div>
+                    <div class="item-example">filter: drop-shadow(5px 5px 5px black);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">minmax()</div>
+                    <div class="item-desc">Defines size range in grid.</div>
+                    <div class="item-example">grid-template-columns: minmax(100px, 1fr) 200px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">fit-content()</div>
+                    <div class="item-desc">Sizes element to content with max.</div>
+                    <div class="item-example">width: fit-content(300px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">repeat()</div>
+                    <div class="item-desc">Repeats tracks in grid.</div>
+                    <div class="item-example">grid-template-columns: repeat(3, 1fr);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">circle() / ellipse()</div>
+                    <div class="item-desc">Defines circular shape.</div>
+                    <div class="item-example">clip-path: circle(50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">inset()</div>
+                    <div class="item-desc">Defines inset rectangle.</div>
+                    <div class="item-example">clip-path: inset(10px 20px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">polygon()</div>
+                    <div class="item-desc">Defines polygon shape.</div>
+                    <div class="item-example">clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">path()</div>
+                    <div class="item-desc">Defines SVG path.</div>
+                    <div class="item-example">clip-path: path('M0,0 L100,0 L100,100 L0,100 Z');</div>
+                </div>
+                
+                               <div class="item-card">
+                    <div class="item-name">env()</div>
+                    <div class="item-desc">Uses environment variables (safe area insets).</div>
+                    <div class="item-example">padding: env(safe-area-inset-top);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">element()</div>
+                    <div class="item-desc">Uses an element as an image (Experimental).</div>
+                    <div class="item-example">background: element(#myElement);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">image-set()</div>
+                    <div class="item-desc">Serves different images for different resolutions.</div>
+                    <div class="item-example">background-image: image-set(url("img.png") 1x, url("img@2x.png") 2x);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">cross-fade()</div>
+                    <div class="item-desc">Blends multiple images.</div>
+                    <div class="item-example">background-image: cross-fade(url(white.jpg) 50%, url(black.jpg) 50%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">toggle()</div>
+                    <div class="item-desc">Cycles through values on successive elements (Experimental).</div>
+                    <div class="item-example">list-style-type: toggle(circle, square, disc);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">symbols()</div>
+                    <div class="item-desc">Defines counter styles inline.</div>
+                    <div class="item-example">list-style: symbols(cyclic "A" "B" "C");</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ADVANCED & EXPERIMENTAL CSS PROPERTIES -->
+        <section class="category-card">
+            <h2 class="category-title">🚀 6. Advanced & Experimental CSS Properties</h2>
+            
+            <h3 class="category-subtitle">Container Queries & Responsive Design</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">container-type</div>
+                    <div class="item-desc">Establishes a query container for size queries.</div>
+                    <div class="item-example">container-type: inline-size; | size; | normal;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">container-name</div>
+                    <div class="item-desc">Names a query container.</div>
+                    <div class="item-example">container-name: sidebar;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">container</div>
+                    <div class="item-desc">Shorthand for container-type and container-name.</div>
+                    <div class="item-example">container: sidebar / inline-size;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@container</div>
+                    <div class="item-desc">Container query at-rule.</div>
+                    <div class="item-example">@container (min-width: 400px) { ... }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Nesting (Native)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">& (nesting selector)</div>
+                    <div class="item-desc">References parent selector in nested rules.</div>
+                    <div class="item-example">.card {<br>    & .title { color: blue; }<br>    &:hover { background: gray; }<br>}</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@nest</div>
+                    <div class="item-desc">Alternative nesting syntax.</div>
+                    <div class="item-example">@nest .parent & { ... }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Subgrid & Advanced Grid</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">subgrid</div>
+                    <div class="item-desc">Inherits grid tracks from parent grid.</div>
+                    <div class="item-example">grid-template-rows: subgrid;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">masonry</div>
+                    <div class="item-desc">Masonry layout in grid (Experimental).</div>
+                    <div class="item-example">grid-template-rows: masonry;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">grid-template-columns: masonry</div>
+                    <div class="item-desc">Creates masonry layout in columns.</div>
+                    <div class="item-example">grid-template-columns: masonry;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">View Transitions API</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">view-transition-name</div>
+                    <div class="item-desc">Assigns a view transition name to element.</div>
+                    <div class="item-example">view-transition-name: hero-image;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::view-transition</div>
+                    <div class="item-desc">Pseudo-element for view transitions.</div>
+                    <div class="item-example">::view-transition-old(hero-image) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::view-transition-new</div>
+                    <div class="item-desc">Styles new view in transition.</div>
+                    <div class="item-example">::view-transition-new(hero-image) { animation: ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::view-transition-group</div>
+                    <div class="item-desc">Groups transitioning elements.</div>
+                    <div class="item-example">::view-transition-group(hero-image) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::view-transition-image-pair</div>
+                    <div class="item-desc">Pairs old and new images in transition.</div>
+                    <div class="item-example">::view-transition-image-pair(hero-image) { ... }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Scroll-Linked Features</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">scroll-timeline</div>
+                    <div class="item-desc">Defines a scroll-based animation timeline.</div>
+                    <div class="item-example">scroll-timeline: --scroll-timeline y;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">view-timeline</div>
+                    <div class="item-desc">Defines a view-based animation timeline.</div>
+                    <div class="item-example">view-timeline: --view-timeline y;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">animation-timeline</div>
+                    <div class="item-desc">Links animation to scroll/view timeline.</div>
+                    <div class="item-example">animation-timeline: --scroll-timeline;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-snap-type</div>
+                    <div class="item-desc">Defines scroll snapping behavior.</div>
+                    <div class="item-example">scroll-snap-type: y mandatory; | x proximity;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-snap-align</div>
+                    <div class="item-desc">Sets snap position for child elements.</div>
+                    <div class="item-example">scroll-snap-align: start; | center; | end;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-snap-stop</div>
+                    <div class="item-desc">Forces or prevents scrolling past snap points.</div>
+                    <div class="item-example">scroll-snap-stop: normal; | always;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-padding</div>
+                    <div class="item-desc">Adds padding to scroll container.</div>
+                    <div class="item-example">scroll-padding: 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scroll-margin</div>
+                    <div class="item-desc">Adds margin to scroll snap targets.</div>
+                    <div class="item-example">scroll-margin: 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overscroll-behavior</div>
+                    <div class="item-desc">Controls scroll chaining/overscroll effects.</div>
+                    <div class="item-example">overscroll-behavior: contain; | none; | auto;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Anchor Positioning (Experimental)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">anchor-name</div>
+                    <div class="item-desc">Names an element as an anchor.</div>
+                    <div class="item-example">anchor-name: --tooltip-anchor;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">position-anchor</div>
+                    <div class="item-desc">Positions element relative to named anchor.</div>
+                    <div class="item-example">position-anchor: --tooltip-anchor;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">anchor()</div>
+                    <div class="item-desc">Uses anchor position for values.</div>
+                    <div class="item-example">top: anchor(bottom);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">anchor-size()</div>
+                    <div class="item-desc">Uses anchor size for values.</div>
+                    <div class="item-example">width: anchor-size(width);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@position-try</div>
+                    <div class="item-desc">Defines fallback positions for anchored elements.</div>
+                    <div class="item-example">@position-try --bottom { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">position-try-fallbacks</div>
+                    <div class="item-desc">Lists fallback position options.</div>
+                    <div class="item-example">position-try-fallbacks: --bottom, --top;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">position-try-order</div>
+                    <div class="item-desc">Orders fallback position attempts.</div>
+                    <div class="item-example">position-try-order: normal; | most-width; | most-height;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Houdini (Low-Level API)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@property (already covered)</div>
+                    <div class="item-desc">Registers custom properties with types.</div>
+                    <div class="item-example">@property --my-color { syntax: "<color>"; ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">paint()</div>
+                    <div class="item-desc">Uses Paint Worklet to draw custom images.</div>
+                    <div class="item-example">background-image: paint(myWorklet);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">layout()</div>
+                    <div class="item-desc">Uses Layout Worklet for custom layout.</div>
+                    <div class="item-example">display: layout(masonry);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Media Queries Level 5 (Interactive)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">@media (prefers-color-scheme)</div>
+                    <div class="item-desc">Detects light/dark mode preference.</div>
+                    <div class="item-example">@media (prefers-color-scheme: dark) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (prefers-reduced-motion)</div>
+                    <div class="item-desc">Detects preference for reduced motion.</div>
+                    <div class="item-example">@media (prefers-reduced-motion: reduce) { animation: none; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (prefers-contrast)</div>
+                    <div class="item-desc">Detects contrast preference.</div>
+                    <div class="item-example">@media (prefers-contrast: high) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (prefers-reduced-data)</div>
+                    <div class="item-desc">Detects preference for reduced data usage.</div>
+                    <div class="item-example">@media (prefers-reduced-data: reduce) { background-image: none; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (prefers-reduced-transparency)</div>
+                    <div class="item-desc">Detects preference for less transparency.</div>
+                    <div class="item-example">@media (prefers-reduced-transparency: reduce) { opacity: 1; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (inverted-colors)</div>
+                    <div class="item-desc">Detects if colors are inverted.</div>
+                    <div class="item-example">@media (inverted-colors: inverted) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (scripting)</div>
+                    <div class="item-desc">Detects if JavaScript is available.</div>
+                    <div class="item-example">@media (scripting: enabled) { ... }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (dynamic-range)</div>
+                    <div class="item-desc">Detects HDR display capability.</div>
+                    <div class="item-example">@media (dynamic-range: high) { color: color(display-p3 1 0 0); }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">@media (video-dynamic-range)</div>
+                    <div class="item-desc">Detects video HDR capability.</div>
+                    <div class="item-example">@media (video-dynamic-range: high) { ... }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Color Level 4 & 5</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">color()</div>
+                    <div class="item-desc">Specifies colors in specific color spaces.</div>
+                    <div class="item-example">color: color(display-p3 1 0.5 0);<br>color: color(prophoto-rgb 0.4 0.2 0.6);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">lab() / lch()</div>
+                    <div class="item-desc">CIELAB color space.</div>
+                    <div class="item-example">color: lab(50% 40 30);<br>color: lch(50% 40 120deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">oklab() / oklch()</div>
+                    <div class="item-desc">Perceptually uniform color spaces.</div>
+                    <div class="item-example">color: oklab(0.7 -0.1 0.1);<br>color: oklch(0.7 0.2 120deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">color-mix()</div>
+                    <div class="item-desc">Mixes two colors in specified space.</div>
+                    <div class="item-example">color: color-mix(in srgb, red 50%, blue);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">color-contrast()</div>
+                    <div class="item-desc">Selects highest contrast color from list.</div>
+                    <div class="item-example">color: color-contrast(white vs red, green, blue);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">device-cmyk()</div>
+                    <div class="item-desc">CMYK color specification for print.</div>
+                    <div class="item-example">color: device-cmyk(0% 50% 100% 0%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hwb()</div>
+                    <div class="item-desc">Hue, Whiteness, Blackness.</div>
+                    <div class="item-example">color: hwb(120deg 20% 20%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">color-adjust</div>
+                    <div class="item-desc">Controls color adjustment for printing.</div>
+                    <div class="item-example">color-adjust: economy; | exact;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Math Functions (Level 4)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">round()</div>
+                    <div class="item-desc">Rounds number to nearest interval.</div>
+                    <div class="item-example">width: round(2.5rem, 1rem); /* rounds to 3rem */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mod() / rem()</div>
+                    <div class="item-desc">Modulo/remainder operations.</div>
+                    <div class="item-example">width: mod(7px, 3px); /* 1px */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">sin() / cos() / tan()</div>
+                    <div class="item-desc">Trigonometric functions.</div>
+                    <div class="item-example">transform: translate(calc(100px * sin(45deg)), 0);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">asin() / acos() / atan()</div>
+                    <div class="item-desc">Inverse trigonometric functions.</div>
+                    <div class="item-example">rotate: calc(atan(1) * 180deg / pi());</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">atan2()</div>
+                    <div class="item-desc">Two-argument inverse tangent.</div>
+                    <div class="item-example">transform: rotate(atan2(30, 40));</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">pow() / sqrt()</div>
+                    <div class="item-desc">Power and square root.</div>
+                    <div class="item-example">width: sqrt(100px * 100px); /* 100px */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hypot()</div>
+                    <div class="item-desc">Square root of sum of squares.</div>
+                    <div class="item-example">width: hypot(30px, 40px); /* 50px */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">log() / exp()</div>
+                    <div class="item-desc">Logarithm and exponential.</div>
+                    <div class="item-example">width: log(100px); /* natural log */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">abs()</div>
+                    <div class="item-desc">Absolute value.</div>
+                    <div class="item-example">margin: abs(-10px); /* 10px */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">sign()</div>
+                    <div class="item-desc">Sign of value (-1, 0, or 1).</div>
+                    <div class="item-example">transform: scale(sign(-50px)); /* -1 */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">pi() / e()</div>
+                    <div class="item-desc">Math constants.</div>
+                    <div class="item-example">width: calc(pi() * 100px);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Shapes & Masking</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">shape-outside</div>
+                    <div class="item-desc">Defines shape for text to wrap around.</div>
+                    <div class="item-example">shape-outside: circle(50%);<br>shape-outside: polygon(0 0, 100% 0, 50% 100%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">shape-margin</div>
+                    <div class="item-desc">Margin around shape-outside.</div>
+                    <div class="item-example">shape-margin: 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">shape-image-threshold</div>
+                    <div class="item-desc">Alpha threshold for shape from image.</div>
+                    <div class="item-example">shape-image-threshold: 0.5;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-image</div>
+                    <div class="item-desc">Uses image as mask.</div>
+                    <div class="item-example">mask-image: url(mask.png); | linear-gradient(black, transparent);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-mode</div>
+                    <div class="item-desc">Interpretation of mask image.</div>
+                    <div class="item-example">mask-mode: alpha; | luminance; | match-source;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-repeat</div>
+                    <div class="item-desc">Repeats mask image.</div>
+                    <div class="item-example">mask-repeat: no-repeat; | repeat-x; | repeat-y; | repeat;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-position</div>
+                    <div class="item-desc">Position of mask image.</div>
+                    <div class="item-example">mask-position: center; | top left;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-clip</div>
+                    <div class="item-desc">Area affected by mask.</div>
+                    <div class="item-example">mask-clip: border-box; | padding-box; | content-box;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-origin</div>
+                    <div class="item-desc">Origin of mask image.</div>
+                    <div class="item-example">mask-origin: border-box; | padding-box; | content-box;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-size</div>
+                    <div class="item-desc">Size of mask image.</div>
+                    <div class="item-example">mask-size: cover; | contain; | 100% auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">mask-composite</div>
+                    <div class="item-desc">Compositing of multiple masks.</div>
+                    <div class="item-example">mask-composite: add; | subtract; | intersect; | exclude;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">clip-path</div>
+                    <div class="item-desc">Clips element to shape.</div>
+                    <div class="item-example">clip-path: circle(50%); | polygon(50% 0%, 100% 100%, 0% 100%); | url(#clipPath);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Filters & Effects</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">backdrop-filter (covered)</div>
+                    <div class="item-desc">Filters behind element.</div>
+                    <div class="item-example">backdrop-filter: blur(10px);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">filter (covered)</div>
+                    <div class="item-desc">Filters element itself.</div>
+                    <div class="item-example">filter: grayscale(100%);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">box-shadow (covered)</div>
+                    <div class="item-desc">Box shadow with spread and inset.</div>
+                    <div class="item-example">box-shadow: 0 0 0 3px blue inset;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-shadow (covered)</div>
+                    <div class="item-desc">Text shadow.</div>
+                    <div class="item-example">text-shadow: 2px 2px 4px rgba(0,0,0,0.5);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Fonts & Typography (Advanced)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">font-kerning</div>
+                    <div class="item-desc">Controls kerning (spacing between characters).</div>
+                    <div class="item-example">font-kerning: auto; | normal; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-optical-sizing</div>
+                    <div class="item-desc">Adjusts optical size based on font-size.</div>
+                    <div class="item-example">font-optical-sizing: auto; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-variation-settings</div>
+                    <div class="item-desc">Controls variable font axes.</div>
+                    <div class="item-example">font-variation-settings: "wght" 700, "wdth" 85;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-palette</div>
+                    <div class="item-desc">Selects palette for color fonts.</div>
+                    <div class="item-example">font-palette: --dark-palette;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-synthesis</div>
+                    <div class="item-desc">Controls which faux styles are allowed.</div>
+                    <div class="item-example">font-synthesis: weight style small-caps;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-feature-settings</div>
+                    <div class="item-desc">Controls OpenType features.</div>
+                    <div class="item-example">font-feature-settings: "liga" 1, "kern" 1;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-language-override</div>
+                    <div class="item-desc">Overrides language for font selection.</div>
+                    <div class="item-example">font-language-override: "TRK";</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-size-adjust</div>
+                    <div class="item-desc">Adjusts font size for better fallbacks.</div>
+                    <div class="item-example">font-size-adjust: 0.5;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">font-stretch</div>
+                    <div class="item-desc">Selects condensed/expanded faces.</div>
+                    <div class="item-example">font-stretch: condensed; | expanded; | 50%; | 200%;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">line-clamp</div>
+                    <div class="item-desc">Limits text to specified number of lines.</div>
+                    <div class="item-example">line-clamp: 3; /* with display: -webkit-box */</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-wrap</div>
+                    <div class="item-desc">Controls text wrapping.</div>
+                    <div class="item-example">text-wrap: wrap; | nowrap; | balance; | pretty;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hyphens</div>
+                    <div class="item-desc">Controls hyphenation.</div>
+                    <div class="item-example">hyphens: none; | manual; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-justify</div>
+                    <div class="item-desc">Justification method.</div>
+                    <div class="item-example">text-justify: auto; | inter-word; | inter-character; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-orientation</div>
+                    <div class="item-desc">Orientation of text in vertical writing.</div>
+                    <div class="item-example">text-orientation: mixed; | upright; | sideways;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-combine-upright</div>
+                    <div class="item-desc">Combines multiple characters in vertical text.</div>
+                    <div class="item-example">text-combine-upright: all; | digits 2;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">writing-mode</div>
+                    <div class="item-desc">Sets horizontal/vertical writing.</div>
+                    <div class="item-example">writing-mode: horizontal-tb; | vertical-rl; | vertical-lr;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">hanging-punctuation</div>
+                    <div class="item-desc">Punctuation at line start/end.</div>
+                    <div class="item-example">hanging-punctuation: first allow-end last;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">punctuation-trim</div>
+                    <div class="item-desc">Trims punctuation spacing.</div>
+                    <div class="item-example">punctuation-trim: none; | start; | end; | adjacent;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Multi-Column Layout</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">column-count</div>
+                    <div class="item-desc">Number of columns.</div>
+                    <div class="item-example">column-count: 3;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-width</div>
+                    <div class="item-desc">Ideal column width.</div>
+                    <div class="item-example">column-width: 200px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">columns</div>
+                    <div class="item-desc">Shorthand for column-count/width.</div>
+                    <div class="item-example">columns: 3 200px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-gap</div>
+                    <div class="item-desc">Gap between columns.</div>
+                    <div class="item-example">column-gap: 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-rule</div>
+                    <div class="item-desc">Line between columns.</div>
+                    <div class="item-example">column-rule: 1px solid black;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-rule-width</div>
+                    <div class="item-desc">Width of column rule.</div>
+                    <div class="item-example">column-rule-width: 2px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-rule-style</div>
+                    <div class="item-desc">Style of column rule.</div>
+                    <div class="item-example">column-rule-style: dashed;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-rule-color</div>
+                    <div class="item-desc">Color of column rule.</div>
+                    <div class="item-example">column-rule-color: red;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-span</div>
+                    <div class="item-desc">Element spans across columns.</div>
+                    <div class="item-example">column-span: all; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">column-fill</div>
+                    <div class="item-desc">How columns are filled.</div>
+                    <div class="item-example">column-fill: auto; | balance;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Scrollbars</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">scrollbar-width</div>
+                    <div class="item-desc">Width of scrollbar.</div>
+                    <div class="item-example">scrollbar-width: auto; | thin; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">scrollbar-color</div>
+                    <div class="item-desc">Colors of scrollbar track/thumb.</div>
+                    <div class="item-example">scrollbar-color: darkgray lightgray;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::-webkit-scrollbar</div>
+                    <div class="item-desc">WebKit scrollbar styling (non-standard).</div>
+                    <div class="item-example">::-webkit-scrollbar { width: 10px; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::-webkit-scrollbar-track</div>
+                    <div class="item-desc">WebKit scrollbar track.</div>
+                    <div class="item-example">::-webkit-scrollbar-track { background: #f1f1f1; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">::-webkit-scrollbar-thumb</div>
+                    <div class="item-desc">WebKit scrollbar thumb.</div>
+                    <div class="item-example">::-webkit-scrollbar-thumb { background: #888; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Print Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">break-before</div>
+                    <div class="item-desc">Controls page/column breaks before element.</div>
+                    <div class="item-example">break-before: page; | column; | avoid;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">break-after</div>
+                    <div class="item-desc">Controls page/column breaks after element.</div>
+                    <div class="item-example">break-after: page; | column; | avoid;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">break-inside</div>
+                    <div class="item-desc">Controls page/column breaks inside element.</div>
+                    <div class="item-example">break-inside: avoid; | avoid-page; | avoid-column;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">orphans</div>
+                    <div class="item-desc">Minimum lines at bottom of page.</div>
+                    <div class="item-example">orphans: 3;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">widows</div>
+                    <div class="item-desc">Minimum lines at top of page.</div>
+                    <div class="item-example">widows: 3;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">box-decoration-break</div>
+                    <div class="item-desc">How box decorations break across pages/columns.</div>
+                    <div class="item-example">box-decoration-break: slice; | clone;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">page</div>
+                    <div class="item-desc">Specifies named page for element.</div>
+                    <div class="item-example">page: landscape;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">size (in @page)</div>
+                    <div class="item-desc">Page size for printing.</div>
+                    <div class="item-example">@page { size: A4 landscape; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">marks (in @page)</div>
+                    <div class="item-desc">Crop/cross marks for printing.</div>
+                    <div class="item-example">@page { marks: crop cross; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Speech (Accessibility)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">speak</div>
+                    <div class="item-desc">Controls speech rendering.</div>
+                    <div class="item-example">speak: normal; | none; | spell-out;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">speak-as</div>
+                    <div class="item-desc">How to speak content.</div>
+                    <div class="item-example">speak-as: normal; | spell-out; | digits; | literal-punctuation;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-family</div>
+                    <div class="item-desc">Preferred voice for speech.</div>
+                    <div class="item-example">voice-family: male; | female; | child;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-rate</div>
+                    <div class="item-desc">Speech rate.</div>
+                    <div class="item-example">voice-rate: normal; | 80%; | 120%;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-pitch</div>
+                    <div class="item-desc">Average pitch of voice.</div>
+                    <div class="item-example">voice-pitch: medium; | high; | low;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-range</div>
+                    <div class="item-desc">Pitch variation range.</div>
+                    <div class="item-example">voice-range: medium; | 20Hz;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-stress</div>
+                    <div class="item-desc">Emphasis strength.</div>
+                    <div class="item-example">voice-stress: normal; | strong; | moderate; | reduced;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">voice-volume</div>
+                    <div class="item-desc">Speech volume.</div>
+                    <div class="item-example">voice-volume: medium; | loud; | soft;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">pause / pause-before / pause-after</div>
+                    <div class="item-desc">Pauses during speech.</div>
+                    <div class="item-example">pause: 20ms; | pause-before: 10ms;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">rest / rest-before / rest-after</div>
+                    <div class="item-desc">Rest periods after speech.</div>
+                    <div class="item-example">rest: 50ms;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">cue / cue-before / cue-after</div>
+                    <div class="item-desc">Auditory cues before/after element.</div>
+                    <div class="item-example">cue: url(bell.mp3);</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Will-Change & Performance</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">will-change</div>
+                    <div class="item-desc">Hints browser about upcoming changes.</div>
+                    <div class="item-example">will-change: transform, opacity;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">contain</div>
+                    <div class="item-desc">Isolates element for performance.</div>
+                    <div class="item-example">contain: layout; | paint; | size; | content; | strict;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">content-visibility</div>
+                    <div class="item-desc">Skips rendering offscreen content.</div>
+                    <div class="item-example">content-visibility: visible; | auto; | hidden;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">contain-intrinsic-size</div>
+                    <div class="item-desc">Placeholder size for content-visibility.</div>
+                    <div class="item-example">contain-intrinsic-size: 100px 200px;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Pointer & Interaction</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">touch-action</div>
+                    <div class="item-desc">Controls touch interactions.</div>
+                    <div class="item-example">touch-action: pan-y; | manipulation; | none; | pinch-zoom;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">user-select (covered)</div>
+                    <div class="item-desc">Controls text selection.</div>
+                    <div class="item-example">user-select: none; | text; | all; | contain;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">pointer-events (covered)</div>
+                    <div class="item-desc">Controls mouse/touch events.</div>
+                    <div class="item-example">pointer-events: none; | auto; | visiblePainted; | visibleFill;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">-webkit-tap-highlight-color</div>
+                    <div class="item-desc">Mobile tap highlight color.</div>
+                    <div class="item-example">-webkit-tap-highlight-color: transparent;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">-webkit-touch-callout</div>
+                    <div class="item-desc">Disables callout on long press.</div>
+                    <div class="item-example">-webkit-touch-callout: none;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Image & Object Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">object-fit (covered)</div>
+                    <div class="item-desc">How image fits its container.</div>
+                    <div class="item-example">object-fit: cover; | contain; | fill; | scale-down; | none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">object-position (covered)</div>
+                    <div class="item-desc">Position of object within container.</div>
+                    <div class="item-example">object-position: center top;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">image-orientation</div>
+                    <div class="item-desc">Corrects image orientation.</div>
+                    <div class="item-example">image-orientation: from-image; | 90deg;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">image-rendering</div>
+                    <div class="item-desc">Scaling algorithm for images.</div>
+                    <div class="item-example">image-rendering: crisp-edges; | pixelated; | smooth;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">aspect-ratio (covered)</div>
+                    <div class="item-desc">Preferred aspect ratio.</div>
+                    <div class="item-example">aspect-ratio: 16/9; | 1;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Custom Highlight API</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">::highlight()</div>
+                    <div class="item-desc">Styles custom highlighted text range.</div>
+                    <div class="item-example">::highlight(search-result) { background: yellow; }</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Overflow</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">overflow-anchor</div>
+                    <div class="item-desc">Disables scroll anchoring.</div>
+                    <div class="item-example">overflow-anchor: none; | auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overflow-clip-margin</div>
+                    <div class="item-desc">Clip boundary for overflow: clip.</div>
+                    <div class="item-example">overflow-clip-margin: 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">text-overflow</div>
+                    <div class="item-desc">Indicates hidden overflow text.</div>
+                    <div class="item-example">text-overflow: ellipsis; | clip; | "…";</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">overflow-wrap (covered)</div>
+                    <div class="item-desc">Controls word wrapping.</div>
+                    <div class="item-example">overflow-wrap: break-word; | normal; | anywhere;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Logical Properties (RTL/LTR Support)</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">margin-inline</div>
+                    <div class="item-desc">Margin in inline direction.</div>
+                    <div class="item-example">margin-inline: 10px 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">margin-block</div>
+                    <div class="item-desc">Margin in block direction.</div>
+                    <div class="item-example">margin-block: 10px 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">padding-inline</div>
+                    <div class="item-desc">Padding in inline direction.</div>
+                    <div class="item-example">padding-inline: 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">padding-block</div>
+                    <div class="item-desc">Padding in block direction.</div>
+                    <div class="item-example">padding-block: 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-inline</div>
+                    <div class="item-desc">Border in inline direction.</div>
+                    <div class="item-example">border-inline: 1px solid black;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-block</div>
+                    <div class="item-desc">Border in block direction.</div>
+                    <div class="item-example">border-block: 1px solid black;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">inline-size</div>
+                    <div class="item-desc">Width in inline direction.</div>
+                    <div class="item-example">inline-size: 200px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">block-size</div>
+                    <div class="item-desc">Height in block direction.</div>
+                    <div class="item-example">block-size: 100px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">inset-inline</div>
+                    <div class="item-desc">Position offset in inline direction.</div>
+                    <div class="item-example">inset-inline: 10px 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">inset-block</div>
+                    <div class="item-desc">Position offset in block direction.</div>
+                    <div class="item-example">inset-block: 10px 20px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-start-start-radius</div>
+                    <div class="item-desc">Logical border radius.</div>
+                    <div class="item-example">border-start-start-radius: 10px;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">border-end-end-radius</div>
+                    <div class="item-desc">Logical border radius.</div>
+                    <div class="item-example">border-end-end-radius: 10px;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">Vendor-Specific (Prefix) Properties</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">-webkit-*</div>
+                    <div class="item-desc">WebKit/Blink (Chrome, Safari, Edge) prefix.</div>
+                    <div class="item-example">-webkit-font-smoothing: antialiased;<br>-webkit-background-clip: text;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">-moz-*</div>
+                    <div class="item-desc">Firefox prefix.</div>
+                    <div class="item-example">-moz-osx-font-smoothing: grayscale;<br>-moz-appearance: none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">-ms-*</div>
+                    <div class="item-desc">Internet Explorer/Edge Legacy prefix.</div>
+                    <div class="item-example">-ms-overflow-style: -ms-autohiding-scrollbar;<br>-ms-transform: rotate(45deg);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">-o-*</div>
+                    <div class="item-desc">Opera prefix (legacy).</div>
+                    <div class="item-example">-o-object-fit: cover;</div>
+                </div>
+            </div>
+            
+            <h3 class="category-subtitle">CSS Values & Keywords</h3>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">inherit</div>
+                    <div class="item-desc">Forces inheritance from parent.</div>
+                    <div class="item-example">color: inherit;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">initial</div>
+                    <div class="item-desc">Resets to browser default.</div>
+                    <div class="item-example">display: initial;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">unset</div>
+                    <div class="item-desc">Inherits if possible, else initial.</div>
+                    <div class="item-example">margin: unset;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">revert</div>
+                    <div class="item-desc">Reverts to user/browser styles.</div>
+                    <div class="item-example">all: revert;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">revert-layer</div>
+                    <div class="item-desc">Reverts to previous cascade layer.</div>
+                    <div class="item-example">color: revert-layer;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">all</div>
+                    <div class="item-desc">Resets all properties.</div>
+                    <div class="item-example">all: unset; | all: initial; | all: revert;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">auto</div>
+                    <div class="item-desc">Browser-calculated value.</div>
+                    <div class="item-example">width: auto; | margin: auto;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">none</div>
+                    <div class="item-desc">No effect/removes feature.</div>
+                    <div class="item-example">display: none; | border: none;</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">normal</div>
+                    <div class="item-desc">Default/normal behavior.</div>
+                    <div class="item-example">font-weight: normal;</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. COMPLETE CSS RULE STRUCTURE -->
+        <section class="category-card">
+            <h2 class="category-title">📐 7. Complete CSS Rule Structure</h2>
+            <div class="item-card">
+                <div class="item-name">CSS Rule Anatomy</div>
+                <div class="item-desc">How all the components fit together:</div>
+                <div class="item-example">
+                    /* At-rule */
+                    @media screen and (max-width: 768px) {
+                        /* Selector */
+                        .card > h2:first-child::before {
+                            /* Property: Value; */
+                            content: "► ";
+                            color: var(--primary-color);
+                            font-size: clamp(12px, 2vw, 16px);
+                            transform: rotate(45deg);
+                            transition: all 0.3s ease;
+                        }
+                    }
+                </div>
+            </div>
+            
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">Selector + Declaration</div>
+                    <div class="item-desc">Basic building block.</div>
+                    <div class="item-example">h1 { color: red; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Declaration Block</div>
+                    <div class="item-desc">Properties and values.</div>
+                    <div class="item-example">{ margin: 0; padding: 0; }</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Property: Value</div>
+                    <div class="item-desc">Key-value pair.</div>
+                    <div class="item-example">background: linear-gradient(red, blue);</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">!important</div>
+                    <div class="item-desc">Overrides specificity (use sparingly).</div>
+                    <div class="item-example">color: red !important;</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CSS SPECIFICITY CALCULATOR -->
+        <section class="category-card">
+            <h2 class="category-title">⚖️ 8. CSS Specificity Weights</h2>
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Selector Type</th>
+                        <th>Example</th>
+                        <th>Weight</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inline styles</td>
+                        <td>style="color: red;"</td>
+                        <td>1000</td>
+                    </tr>
+                    <tr>
+                        <td>ID selectors</td>
+                        <td>#header</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Classes, attributes, pseudo-classes</td>
+                        <td>.class, [type="text"], :hover</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>Elements, pseudo-elements</td>
+                        <td>div, ::before</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Universal selector</td>
+                        <td>*</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>Combined example</td>
+                        <td>#nav .list li:first-child::before</td>
+                        <td>100 + 10 + 1 + 10 + 1 = 122</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 9. QUICK REFERENCE SUMMARY -->
+        <section class="category-card">
+            <h2 class="category-title">📑 9. CSS Quick Reference Summary</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">At-Rules Count</div>
+                    <div class="item-desc">~25 standard at-rules</div>
+                    <div class="item-example">@import, @media, @font-face, @keyframes, @layer, @container, etc.</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Selectors Count</div>
+                    <div class="item-desc">~70+ selectors and combinators</div>
+                    <div class="item-example">Basic, attribute, pseudo-class, pseudo-element, combinators</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Properties Count</div>
+                    <div class="item-desc">500+ standard properties</div>
+                    <div class="item-example">Layout, typography, animation, grid, flex, etc.</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Functions Count</div>
+                    <div class="item-desc">100+ CSS functions</div>
+                    <div class="item-example">calc(), var(), min(), max(), clamp(), rgb(), etc.</div>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Units Count</div>
+                    <div class="item-desc">25+ CSS units</div>
+                    <div class="item-example">px, em, rem, %, vw, vh, fr, deg, s, etc.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CONNECTION TO HTML PAGE -->
+        <section class="category-card">
+            <h2 class="category-title">🔗 10. Connect to HTML Tutorial</h2>
+            <div class="item-card">
+                <div class="item-name">← Back to HTML Tutorial</div>
+                <div class="item-desc">This CSS tutorial is designed to work alongside the HTML tutorial. Use both to create complete web pages.</div>
+                <div class="item-example">
+                    &lt;!-- In your HTML file --&gt;<br>
+                    &lt;link rel="stylesheet" href="css-tutorial.css"&gt;<br><br>
+                    
+                    &lt;!-- Or use inline CSS with style tags --&gt;<br>
+                    &lt;style&gt;<br>
+                    &nbsp;&nbsp;&nbsp;@import url('css-tutorial.css');<br>
+                    &nbsp;&nbsp;&nbsp;body {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;font-family: 'Arial', sans-serif;<br>
+                    &nbsp;&nbsp;&nbsp;}<br>
+                    &lt;/style&gt;
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL NOTE -->
+        <section class="category-card">
+            <h2 class="category-title">🎓 11. Final Notes</h2>
+            <div class="note">
+                <strong>Important Notes:</strong><br><br>
+                1. <strong>Browser Support:</strong> Not all properties work in all browsers. Always check <a href="https://caniuse.com" target="_blank">caniuse.com</a>.<br>
+                2. <strong>Experimental Features:</strong> Properties marked "Experimental" may change or have limited support.<br>
+                3. <strong>Vendor Prefixes:</strong> Some properties need prefixes (-webkit-, -moz-, -ms-) for older browsers.<br>
+                4. <strong>Performance:</strong> Some properties (like box-shadow, filter) can impact performance when overused.<br>
+                5. <strong>Specificity:</strong> Understanding specificity prevents CSS conflicts.<br>
+                6. <strong>Progressive Enhancement:</strong> Build for all browsers, enhance for modern ones.<br>
+                7. <strong>This tutorial includes:</strong> All standard at-rules, all selector types, 500+ properties, 100+ functions, and 25+ units.
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 Complete CSS Tutorial | Connected to HTML Tutorial</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">This tutorial covers all standard CSS features as of 2024</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="#" style="color: #667eea;">Back to HTML Tutorial</a> | 
+            <a href="#at-rules" style="color: #667eea;">At-Rules</a> | 
+            <a href="#selectors" style="color: #667eea;">Selectors</a> | 
+            <a href="#properties" style="color: #667eea;">Properties</a>
+        </p>
+         <!-- ===== ADD THIS BACK TO HTML BUTTON ===== -->
+    <div style="margin-top: 1rem;">
+        <a href="html-tutorial.html" style="color: #667eea; text-decoration: none; font-weight: bold;">← Return to HTML Tutorial</a>
+    </div>
+    <!-- ======================================= -->
+    </footer>
+</body>
+</html>

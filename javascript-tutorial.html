@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete JavaScript Tutorial - All Functions & Methods with Live Examples</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+        }
+        
+        /* Navigation Bar */
+        .nav-bar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #f5576c;
+        }
+        
+        .nav-links .active {
+            color: #f5576c;
+            font-weight: bold;
+        }
+        
+        .back-to-html, .back-to-css {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+        
+        .back-to-html:hover, .back-to-css:hover {
+            opacity: 0.9;
+            color: white !important;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header */
+        .tutorial-header {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .tutorial-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .tutorial-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f5576c;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 4px solid #f5576c;
+            display: inline-block;
+        }
+        
+        .category-subtitle {
+            font-size: 1.5rem;
+            color: #f093fb;
+            margin: 2rem 0 1rem;
+        }
+        
+        /* Grid Layout */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Item Cards */
+        .item-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid #f5576c;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.2);
+        }
+        
+        .item-name {
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 0.5rem;
+            background: rgba(245, 87, 108, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .item-desc {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .item-example {
+            background: #2d2d2d;
+            color: #a8ff60;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        /* Live Demo Box */
+        .live-demo {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border: 2px solid #f5576c;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .demo-title {
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .demo-output {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            margin-top: 1rem;
+        }
+        
+        .demo-output.success {
+            border-left: 4px solid #28a745;
+        }
+        
+        .demo-output.error {
+            border-left: 4px solid #dc3545;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn.small {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        input, textarea {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+        
+        .code-block {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: monospace;
+            border-left: 3px solid #f5576c;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .array-demo {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        .array-item {
+            background: #f5576c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 1.2rem;
+        }
+        
+        /* Table Styles */
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .property-table th {
+            background: #f5576c;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .property-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .property-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer a {
+            color: #f5576c;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar - Connected to HTML & CSS Tutorials -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-logo">JavaScript Mastery</div>
+            <div class="nav-links">
+                <a href="#global">Global</a>
+                <a href="#numbers">Numbers</a>
+                <a href="#strings">Strings</a>
+                <a href="#arrays">Arrays</a>
+                <a href="#objects">Objects</a>
+                <a href="#dates">Dates</a>
+                <a href="#math">Math</a>
+                <a href="#dom">DOM</a>
+                <a href="#events">Events</a>
+                <a href="html-tutorial.html" class="back-to-html">← HTML</a>
+                <a href="css-tutorial.html" class="back-to-css">← CSS</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="tutorial-header">
+            <h1>🚀 Complete JavaScript Tutorial</h1>
+            <p>Every built-in function, method, object, and DOM API with LIVE interactive examples</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Global Functions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Object Methods</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">DOM Methods</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. GLOBAL FUNCTIONS -->
+        <section id="global" class="category-card">
+            <h2 class="category-title">🌍 1. Global Functions</h2>
+            <p class="item-desc">These functions are available everywhere without needing an object.</p>
+            
+            <div class="items-grid">
+                <!-- parseInt -->
+                <div class="item-card">
+                    <div class="item-name">parseInt()</div>
+                    <div class="item-desc">Parses a string and returns an integer.</div>
+                    <div class="item-example">parseInt("42") → 42<br>parseInt("101", 2) → 5 (binary)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="parseIntInput" value="42px" placeholder="Enter a number">
+                        <button class="btn small" onclick="document.getElementById('parseIntOutput').innerHTML = 'Result: ' + parseInt(document.getElementById('parseIntInput').value)">Try parseInt()</button>
+                        <div id="parseIntOutput" class="demo-output">Click button to see result</div>
+                    </div>
+                </div>
+
+                <!-- parseFloat -->
+                <div class="item-card">
+                    <div class="item-name">parseFloat()</div>
+                    <div class="item-desc">Parses a string and returns a floating-point number.</div>
+                    <div class="item-example">parseFloat("3.14") → 3.14<br>parseFloat("10.5px") → 10.5</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="parseFloatInput" value="3.14159" placeholder="Enter a float">
+                        <button class="btn small" onclick="document.getElementById('parseFloatOutput').innerHTML = 'Result: ' + parseFloat(document.getElementById('parseFloatInput').value)">Try parseFloat()</button>
+                        <div id="parseFloatOutput" class="demo-output">Click button to see result</div>
+                    </div>
+                </div>
+
+                <!-- isNaN -->
+                <div class="item-card">
+                    <div class="item-name">isNaN()</div>
+                    <div class="item-desc">Determines if a value is Not-a-Number.</div>
+                    <div class="item-example">isNaN("hello") → true<br>isNaN(42) → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="isNaNInput" value="hello">
+                        <button class="btn small" onclick="document.getElementById('isNaNOutput').innerHTML = 'isNaN? ' + isNaN(document.getElementById('isNaNInput').value)">Check isNaN()</button>
+                        <div id="isNaNOutput" class="demo-output">Click button to check</div>
+                    </div>
+                </div>
+
+                <!-- isFinite -->
+                <div class="item-card">
+                    <div class="item-name">isFinite()</div>
+                    <div class="item-desc">Determines if a value is a finite number.</div>
+                    <div class="item-example">isFinite(100) → true<br>isFinite(Infinity) → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="isFiniteInput" value="100">
+                        <button class="btn small" onclick="document.getElementById('isFiniteOutput').innerHTML = 'isFinite? ' + isFinite(document.getElementById('isFiniteInput').value)">Check isFinite()</button>
+                        <div id="isFiniteOutput" class="demo-output">Click button to check</div>
+                    </div>
+                </div>
+
+                <!-- encodeURI / decodeURI -->
+                <div class="item-card">
+                    <div class="item-name">encodeURI() / decodeURI()</div>
+                    <div class="item-desc">Encodes/decodes a complete URI.</div>
+                    <div class="item-example">encodeURI("https://example.com/hello world") → "https://example.com/hello%20world"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="uriInput" value="https://example.com/hello world">
+                        <button class="btn small" onclick="document.getElementById('uriOutput').innerHTML = 'Encoded: ' + encodeURI(document.getElementById('uriInput').value)">Encode</button>
+                        <button class="btn small" onclick="document.getElementById('uriOutput').innerHTML = 'Decoded: ' + decodeURI(encodeURI(document.getElementById('uriInput').value))">Decode</button>
+                        <div id="uriOutput" class="demo-output">Click button to see result</div>
+                    </div>
+                </div>
+
+                <!-- Number() -->
+                <div class="item-card">
+                    <div class="item-name">Number()</div>
+                    <div class="item-desc">Converts an object to a number.</div>
+                    <div class="item-example">Number("123") → 123<br>Number(true) → 1</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="numberInput" value="123">
+                        <button class="btn small" onclick="document.getElementById('numberOutput').innerHTML = 'Number: ' + Number(document.getElementById('numberInput').value)">Convert</button>
+                        <div id="numberOutput" class="demo-output">Click button to convert</div>
+                    </div>
+                </div>
+
+                <!-- String() -->
+                <div class="item-card">
+                    <div class="item-name">String()</div>
+                    <div class="item-desc">Converts an object to a string.</div>
+                    <div class="item-example">String(123) → "123"<br>String(true) → "true"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="stringInput" value="123">
+                        <button class="btn small" onclick="document.getElementById('stringOutput').innerHTML = 'String: \"' + String(document.getElementById('stringInput').value) + '\"'">Convert</button>
+                        <div id="stringOutput" class="demo-output">Click button to convert</div>
+                    </div>
+                </div>
+
+                <!-- Boolean() -->
+                <div class="item-card">
+                    <div class="item-name">Boolean()</div>
+                    <div class="item-desc">Converts a value to boolean.</div>
+                    <div class="item-example">Boolean(1) → true<br>Boolean(0) → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="booleanInput" value="1">
+                        <button class="btn small" onclick="document.getElementById('booleanOutput').innerHTML = 'Boolean: ' + Boolean(document.getElementById('booleanInput').value)">Convert</button>
+                        <div id="booleanOutput" class="demo-output">Click button to convert</div>
+                    </div>
+                </div>
+
+                <!-- eval() -->
+                <div class="item-card">
+                    <div class="item-name">eval()</div>
+                    <div class="item-desc">Evaluates JavaScript code represented as a string (use with caution).</div>
+                    <div class="item-example">eval("2 + 2") → 4</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="evalInput" value="2 + 2 * 3">
+                        <button class="btn small" onclick="try { document.getElementById('evalOutput').innerHTML = 'Result: ' + eval(document.getElementById('evalInput').value); } catch(e) { document.getElementById('evalOutput').innerHTML = 'Error: ' + e.message; }">Evaluate</button>
+                        <div id="evalOutput" class="demo-output">Click to evaluate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NUMBER METHODS -->
+        <section id="numbers" class="category-card">
+            <h2 class="category-title">🔢 2. Number Methods</h2>
+            
+            <div class="items-grid">
+                <!-- toFixed -->
+                <div class="item-card">
+                    <div class="item-name">toFixed()</div>
+                    <div class="item-desc">Formats a number with fixed decimal places.</div>
+                    <div class="item-example">(3.14159).toFixed(2) → "3.14"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="toFixedInput" value="3.14159" step="0.00001">
+                        <input type="number" id="toFixedDigits" value="2" min="0" max="10">
+                        <button class="btn small" onclick="document.getElementById('toFixedOutput').innerHTML = 'Result: ' + parseFloat(document.getElementById('toFixedInput').value).toFixed(parseInt(document.getElementById('toFixedDigits').value))">toFixed()</button>
+                        <div id="toFixedOutput" class="demo-output">Click to format</div>
+                    </div>
+                </div>
+
+                <!-- toPrecision -->
+                <div class="item-card">
+                    <div class="item-name">toPrecision()</div>
+                    <div class="item-desc">Formats number to specified precision.</div>
+                    <div class="item-example">(123.456).toPrecision(4) → "123.5"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="toPrecisionInput" value="123.456" step="0.001">
+                        <input type="number" id="toPrecisionDigits" value="4" min="1" max="10">
+                        <button class="btn small" onclick="document.getElementById('toPrecisionOutput').innerHTML = 'Result: ' + parseFloat(document.getElementById('toPrecisionInput').value).toPrecision(parseInt(document.getElementById('toPrecisionDigits').value))">toPrecision()</button>
+                        <div id="toPrecisionOutput" class="demo-output">Click to format</div>
+                    </div>
+                </div>
+
+                <!-- toExponential -->
+                <div class="item-card">
+                    <div class="item-name">toExponential()</div>
+                    <div class="item-desc">Returns number in exponential notation.</div>
+                    <div class="item-example">(123456).toExponential(2) → "1.23e+5"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="toExponentialInput" value="123456">
+                        <button class="btn small" onclick="document.getElementById('toExponentialOutput').innerHTML = 'Result: ' + parseFloat(document.getElementById('toExponentialInput').value).toExponential(2)">toExponential()</button>
+                        <div id="toExponentialOutput" class="demo-output">Click to format</div>
+                    </div>
+                </div>
+
+                <!-- Number.isInteger -->
+                <div class="item-card">
+                    <div class="item-name">Number.isInteger()</div>
+                    <div class="item-desc">Checks if value is an integer.</div>
+                    <div class="item-example">Number.isInteger(42) → true<br>Number.isInteger(3.14) → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="isIntegerInput" value="42">
+                        <button class="btn small" onclick="document.getElementById('isIntegerOutput').innerHTML = 'Is integer? ' + Number.isInteger(parseFloat(document.getElementById('isIntegerInput').value))">Check</button>
+                        <div id="isIntegerOutput" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- Number.isNaN -->
+                <div class="item-card">
+                    <div class="item-name">Number.isNaN()</div>
+                    <div class="item-desc">Stricter version of isNaN() (no type coercion).</div>
+                    <div class="item-example">Number.isNaN(NaN) → true<br>Number.isNaN("NaN") → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="isNaNStrictInput" value="NaN">
+                        <button class="btn small" onclick="document.getElementById('isNaNStrictOutput').innerHTML = 'Result: ' + Number.isNaN(parseFloat(document.getElementById('isNaNStrictInput').value))">Check</button>
+                        <div id="isNaNStrictOutput" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- Number.isFinite -->
+                <div class="item-card">
+                    <div class="item-name">Number.isFinite()</div>
+                    <div class="item-desc">Checks if value is finite (stricter).</div>
+                    <div class="item-example">Number.isFinite(42) → true<br>Number.isFinite(Infinity) → false</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="isFiniteStrictInput" value="42">
+                        <button class="btn small" onclick="document.getElementById('isFiniteStrictOutput').innerHTML = 'Is finite? ' + Number.isFinite(parseFloat(document.getElementById('isFiniteStrictInput').value))">Check</button>
+                        <div id="isFiniteStrictOutput" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- Number.parseFloat / Number.parseInt -->
+                <div class="item-card">
+                    <div class="item-name">Number.parseFloat() / Number.parseInt()</div>
+                    <div class="item-desc">Same as global functions but as Number methods.</div>
+                    <div class="item-example">Number.parseInt("42px") → 42<br>Number.parseFloat("3.14") → 3.14</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="numberParseInput" value="42.5px">
+                        <button class="btn small" onclick="document.getElementById('numberParseOutput').innerHTML = 'parseInt: ' + Number.parseInt(document.getElementById('numberParseInput').value) + '<br>parseFloat: ' + Number.parseFloat(document.getElementById('numberParseInput').value)">Parse</button>
+                        <div id="numberParseOutput" class="demo-output">Click to parse</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STRING METHODS -->
+        <section id="strings" class="category-card">
+            <h2 class="category-title">📝 3. String Methods</h2>
+            
+            <div class="items-grid">
+                <!-- length -->
+                <div class="item-card">
+                    <div class="item-name">.length</div>
+                    <div class="item-desc">Returns length of string.</div>
+                    <div class="item-example">"Hello".length → 5</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="lengthInput" value="Hello World">
+                        <button class="btn small" onclick="document.getElementById('lengthOutput').innerHTML = 'Length: ' + document.getElementById('lengthInput').value.length">Get Length</button>
+                        <div id="lengthOutput" class="demo-output">Click to get length</div>
+                    </div>
+                </div>
+
+                <!-- toUpperCase / toLowerCase -->
+                <div class="item-card">
+                    <div class="item-name">toUpperCase() / toLowerCase()</div>
+                    <div class="item-desc">Changes case of string.</div>
+                    <div class="item-example">"Hello".toUpperCase() → "HELLO"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="caseInput" value="Hello World">
+                        <button class="btn small" onclick="document.getElementById('caseOutput').innerHTML = 'Uppercase: ' + document.getElementById('caseInput').value.toUpperCase()">Uppercase</button>
+                        <button class="btn small" onclick="document.getElementById('caseOutput').innerHTML = 'Lowercase: ' + document.getElementById('caseInput').value.toLowerCase()">Lowercase</button>
+                        <div id="caseOutput" class="demo-output">Click to change case</div>
+                    </div>
+                </div>
+
+                <!-- charAt -->
+                <div class="item-card">
+                    <div class="item-name">charAt()</div>
+                    <div class="item-desc">Returns character at specified index.</div>
+                    <div class="item-example">"Hello".charAt(1) → "e"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="charAtString" value="JavaScript">
+                        <input type="number" id="charAtIndex" value="4" min="0">
+                        <button class="btn small" onclick="document.getElementById('charAtOutput').innerHTML = 'Character at index ' + document.getElementById('charAtIndex').value + ': ' + document.getElementById('charAtString').value.charAt(document.getElementById('charAtIndex').value)">Get Char</button>
+                        <div id="charAtOutput" class="demo-output">Click to get character</div>
+                    </div>
+                </div>
+
+                <!-- indexOf -->
+                <div class="item-card">
+                    <div class="item-name">indexOf()</div>
+                    <div class="item-desc">Returns first index of substring.</div>
+                    <div class="item-example">"Hello World".indexOf("World") → 6</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="indexOfString" value="The quick brown fox">
+                        <input type="text" id="indexOfSearch" value="brown">
+                        <button class="btn small" onclick="document.getElementById('indexOfOutput').innerHTML = 'Index: ' + document.getElementById('indexOfString').value.indexOf(document.getElementById('indexOfSearch').value)">Find</button>
+                        <div id="indexOfOutput" class="demo-output">Click to find index</div>
+                    </div>
+                </div>
+
+                <!-- lastIndexOf -->
+                <div class="item-card">
+                    <div class="item-name">lastIndexOf()</div>
+                    <div class="item-desc">Returns last index of substring.</div>
+                    <div class="item-example">"Hello Hello".lastIndexOf("Hello") → 6</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="lastIndexOfString" value="Hello World Hello">
+                        <input type="text" id="lastIndexOfSearch" value="Hello">
+                        <button class="btn small" onclick="document.getElementById('lastIndexOfOutput').innerHTML = 'Last index: ' + document.getElementById('lastIndexOfString').value.lastIndexOf(document.getElementById('lastIndexOfSearch').value)">Find Last</button>
+                        <div id="lastIndexOfOutput" class="demo-output">Click to find last index</div>
+                    </div>
+                </div>
+
+                <!-- includes -->
+                <div class="item-card">
+                    <div class="item-name">includes()</div>
+                    <div class="item-desc">Checks if string contains substring.</div>
+                    <div class="item-example">"Hello".includes("ell") → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="includesString" value="JavaScript is awesome">
+                        <input type="text" id="includesSearch" value="awesome">
+                        <button class="btn small" onclick="document.getElementById('includesOutput').innerHTML = 'Contains? ' + document.getElementById('includesString').value.includes(document.getElementById('includesSearch').value)">Check</button>
+                        <div id="includesOutput" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- startsWith / endsWith -->
+                <div class="item-card">
+                    <div class="item-name">startsWith() / endsWith()</div>
+                    <div class="item-desc">Checks string start/end.</div>
+                    <div class="item-example">"Hello".startsWith("He") → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="startsString" value="JavaScript">
+                        <button class="btn small" onclick="document.getElementById('startsOutput').innerHTML = 'Starts with "Java"? ' + document.getElementById('startsString').value.startsWith('Java') + '<br>Ends with "Script"? ' + document.getElementById('startsString').value.endsWith('Script')">Check</button>
+                        <div id="startsOutput" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- slice -->
+                <div class="item-card">
+                    <div class="item-name">slice()</div>
+                    <div class="item-desc">Extracts part of string.</div>
+                    <div class="item-example">"Hello World".slice(0,5) → "Hello"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="sliceString" value="JavaScript">
+                        <input type="number" id="sliceStart" value="4">
+                        <input type="number" id="sliceEnd" value="10">
+                        <button class="btn small" onclick="document.getElementById('sliceOutput').innerHTML = 'Result: "' + document.getElementById('sliceString').value.slice(document.getElementById('sliceStart').value, document.getElementById('sliceEnd').value) + '"'">Slice</button>
+                        <div id="sliceOutput" class="demo-output">Click to slice</div>
+                    </div>
+                </div>
+
+                <!-- substring -->
+                <div class="item-card">
+                    <div class="item-name">substring()</div>
+                    <div class="item-desc">Similar to slice but with differences.</div>
+                    <div class="item-example">"Hello".substring(1,4) → "ell"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="substringString" value="JavaScript">
+                        <input type="number" id="substringStart" value="4">
+                        <input type="number" id="substringEnd" value="10">
+                        <button class="btn small" onclick="document.getElementById('substringOutput').innerHTML = 'Result: "' + document.getElementById('substringString').value.substring(document.getElementById('substringStart').value, document.getElementById('substringEnd').value) + '"'">Substring</button>
+                        <div id="substringOutput" class="demo-output">Click to get substring</div>
+                    </div>
+                </div>
+
+                <!-- substr (deprecated but shown) -->
+                <div class="item-card">
+                    <div class="item-name">substr() (deprecated)</div>
+                    <div class="item-desc">Extracts substring (start, length).</div>
+                    <div class="item-example">"Hello".substr(1,3) → "ell"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="substrString" value="JavaScript">
+                        <input type="number" id="substrStart" value="4">
+                        <input type="number" id="substrLength" value="6">
+                        <button class="btn small" onclick="document.getElementById('substrOutput').innerHTML = 'Result: "' + document.getElementById('substrString').value.substr(document.getElementById('substrStart').value, document.getElementById('substrLength').value) + '"'">Substr</button>
+                        <div id="substrOutput" class="demo-output">Click to get substr</div>
+                    </div>
+                </div>
+
+                <!-- replace -->
+                <div class="item-card">
+                    <div class="item-name">replace()</div>
+                    <div class="item-desc">Replaces first match.</div>
+                    <div class="item-example">"Hello World".replace("World", "JavaScript") → "Hello JavaScript"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="replaceString" value="I love cats">
+                        <input type="text" id="replaceOld" value="cats">
+                        <input type="text" id="replaceNew" value="dogs">
+                        <button class="btn small" onclick="document.getElementById('replaceOutput').innerHTML = 'Result: ' + document.getElementById('replaceString').value.replace(document.getElementById('replaceOld').value, document.getElementById('replaceNew').value)">Replace</button>
+                        <div id="replaceOutput" class="demo-output">Click to replace</div>
+                    </div>
+                </div>
+
+                <!-- replaceAll -->
+                <div class="item-card">
+                    <div class="item-name">replaceAll()</div>
+                    <div class="item-desc">Replaces all matches.</div>
+                    <div class="item-example">"cat cat".replaceAll("cat", "dog") → "dog dog"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="replaceAllString" value="cat and cat and cat">
+                        <input type="text" id="replaceAllOld" value="cat">
+                        <input type="text" id="replaceAllNew" value="dog">
+                        <button class="btn small" onclick="document.getElementById('replaceAllOutput').innerHTML = 'Result: ' + document.getElementById('replaceAllString').value.replaceAll(document.getElementById('replaceAllOld').value, document.getElementById('replaceAllNew').value)">Replace All</button>
+                        <div id="replaceAllOutput" class="demo-output">Click to replace all</div>
+                    </div>
+                </div>
+
+                <!-- split -->
+                <div class="item-card">
+                    <div class="item-name">split()</div>
+                    <div class="item-desc">Splits string into array.</div>
+                    <div class="item-example">"a,b,c".split(",") → ["a","b","c"]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="splitString" value="apple,banana,orange">
+                        <input type="text" id="splitSeparator" value=",">
+                        <button class="btn small" onclick="document.getElementById('splitOutput').innerHTML = 'Array: [' + document.getElementById('splitString').value.split(document.getElementById('splitSeparator').value).join(', ') + ']'">Split</button>
+                        <div id="splitOutput" class="demo-output">Click to split</div>
+                    </div>
+                </div>
+
+                <!-- trim -->
+                <div class="item-card">
+                    <div class="item-name">trim() / trimStart() / trimEnd()</div>
+                    <div class="item-desc">Removes whitespace.</div>
+                    <div class="item-example">"  Hello  ".trim() → "Hello"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="trimString" value="  Hello World  ">
+                        <button class="btn small" onclick="document.getElementById('trimOutput').innerHTML = 'trim(): "' + document.getElementById('trimString').value.trim() + '"<br>trimStart(): "' + document.getElementById('trimString').value.trimStart() + '"<br>trimEnd(): "' + document.getElementById('trimString').value.trimEnd() + '"'">Trim</button>
+                        <div id="trimOutput" class="demo-output">Click to trim</div>
+                    </div>
+                </div>
+
+                <!-- padStart / padEnd -->
+                <div class="item-card">
+                    <div class="item-name">padStart() / padEnd()</div>
+                    <div class="item-desc">Pads string to specified length.</div>
+                    <div class="item-example">"5".padStart(3, "0") → "005"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="padString" value="5">
+                        <input type="number" id="padLength" value="3">
+                        <input type="text" id="padChar" value="0">
+                        <button class="btn small" onclick="document.getElementById('padOutput').innerHTML = 'padStart: ' + document.getElementById('padString').value.padStart(document.getElementById('padLength').value, document.getElementById('padChar').value) + '<br>padEnd: ' + document.getElementById('padString').value.padEnd(document.getElementById('padLength').value, document.getElementById('padChar').value)">Pad</button>
+                        <div id="padOutput" class="demo-output">Click to pad</div>
+                    </div>
+                </div>
+
+                <!-- repeat -->
+                <div class="item-card">
+                    <div class="item-name">repeat()</div>
+                    <div class="item-desc">Repeats string n times.</div>
+                    <div class="item-example">"Ha".repeat(3) → "HaHaHa"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="repeatString" value="Ha">
+                        <input type="number" id="repeatCount" value="3" min="0" max="10">
+                        <button class="btn small" onclick="document.getElementById('repeatOutput').innerHTML = 'Result: ' + document.getElementById('repeatString').value.repeat(document.getElementById('repeatCount').value)">Repeat</button>
+                        <div id="repeatOutput" class="demo-output">Click to repeat</div>
+                    </div>
+                </div>
+
+                <!-- charCodeAt -->
+                <div class="item-card">
+                    <div class="item-name">charCodeAt()</div>
+                    <div class="item-desc">Returns Unicode of character.</div>
+                    <div class="item-example">"A".charCodeAt(0) → 65</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="charCodeString" value="A">
+                        <button class="btn small" onclick="document.getElementById('charCodeOutput').innerHTML = 'Unicode: ' + document.getElementById('charCodeString').value.charCodeAt(0)">Get Code</button>
+                        <div id="charCodeOutput" class="demo-output">Click to get Unicode</div>
+                    </div>
+                </div>
+
+                <!-- fromCharCode -->
+                <div class="item-card">
+                    <div class="item-name">String.fromCharCode()</div>
+                    <div class="item-desc">Creates string from Unicode values.</div>
+                    <div class="item-example">String.fromCharCode(65,66,67) → "ABC"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="fromCharCodeInput" value="65,66,67">
+                        <button class="btn small" onclick="let codes = document.getElementById('fromCharCodeInput').value.split(',').map(Number); document.getElementById('fromCharCodeOutput').innerHTML = 'String: ' + String.fromCharCode(...codes)">Create</button>
+                        <div id="fromCharCodeOutput" class="demo-output">Click to create string</div>
+                    </div>
+                </div>
+
+                <!-- match -->
+                <div class="item-card">
+                    <div class="item-name">match()</div>
+                    <div class="item-desc">Matches string against regex.</div>
+                    <div class="item-example">"The rain".match(/[a-z]/g) → array of letters</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="matchString" value="The rain in Spain">
+                        <input type="text" id="matchRegex" value="[a-z]+">
+                        <button class="btn small" onclick="let regex = new RegExp(document.getElementById('matchRegex').value, 'g'); let matches = document.getElementById('matchString').value.match(regex); document.getElementById('matchOutput').innerHTML = 'Matches: ' + (matches ? matches.join(', ') : 'none')">Match</button>
+                        <div id="matchOutput" class="demo-output">Click to match</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ARRAY METHODS -->
+        <section id="arrays" class="category-card">
+            <h2 class="category-title">📊 4. Array Methods</h2>
+            
+            <div class="items-grid">
+                <!-- push / pop -->
+                <div class="item-card">
+                    <div class="item-name">push() / pop()</div>
+                    <div class="item-desc">Add/remove elements at end.</div>
+                    <div class="item-example">let arr = [1,2]; arr.push(3) → [1,2,3]; arr.pop() → 3</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div id="pushArray" class="array-demo">
+                            <span class="array-item">1</span>
+                            <span class="array-item">2</span>
+                            <span class="array-item">3</span>
+                        </div>
+                        <button class="btn small" onclick="let arr = [1,2,3]; arr.push(4); document.getElementById('pushResult').innerHTML = 'After push(4): [' + arr.join(', ') + ']'">Push 4</button>
+                        <button class="btn small" onclick="let arr = [1,2,3]; let popped = arr.pop(); document.getElementById('pushResult').innerHTML = 'After pop(): [' + arr.join(', ') + '] (popped: ' + popped + ')'">Pop</button>
+                        <div id="pushResult" class="demo-output">Click to modify array</div>
+                    </div>
+                </div>
+
+                <!-- unshift / shift -->
+                <div class="item-card">
+                    <div class="item-name">unshift() / shift()</div>
+                    <div class="item-desc">Add/remove elements at beginning.</div>
+                    <div class="item-example">let arr = [2,3]; arr.unshift(1) → [1,2,3]; arr.shift() → 1</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [2,3,4]; arr.unshift(1); document.getElementById('shiftResult').innerHTML = 'After unshift(1): [' + arr.join(', ') + ']'">Unshift 1</button>
+                        <button class="btn small" onclick="let arr = [1,2,3]; let shifted = arr.shift(); document.getElementById('shiftResult').innerHTML = 'After shift(): [' + arr.join(', ') + '] (shifted: ' + shifted + ')'">Shift</button>
+                        <div id="shiftResult" class="demo-output">Click to modify array</div>
+                    </div>
+                </div>
+
+                <!-- concat -->
+                <div class="item-card">
+                    <div class="item-name">concat()</div>
+                    <div class="item-desc">Merges arrays (doesn't modify original).</div>
+                    <div class="item-example">[1,2].concat([3,4]) → [1,2,3,4]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr1 = [1,2]; let arr2 = [3,4]; let result = arr1.concat(arr2); document.getElementById('concatResult').innerHTML = '[' + arr1 + '] + [' + arr2 + '] = [' + result + ']'">Concat</button>
+                        <div id="concatResult" class="demo-output">Click to concat arrays</div>
+                    </div>
+                </div>
+
+                <!-- join -->
+                <div class="item-card">
+                    <div class="item-name">join()</div>
+                    <div class="item-desc">Joins array elements into string.</div>
+                    <div class="item-example">[1,2,3].join('-') → "1-2-3"</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="joinSeparator" value="-">
+                        <button class="btn small" onclick="let arr = ['apple', 'banana', 'orange']; document.getElementById('joinResult').innerHTML = 'Joined: ' + arr.join(document.getElementById('joinSeparator').value)">Join</button>
+                        <div id="joinResult" class="demo-output">Click to join array</div>
+                    </div>
+                </div>
+
+                <!-- slice (array) -->
+                <div class="item-card">
+                    <div class="item-name">slice() (array)</div>
+                    <div class="item-desc">Extracts portion of array.</div>
+                    <div class="item-example">[1,2,3,4].slice(1,3) → [2,3]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let result = arr.slice(1,4); document.getElementById('arraySliceResult').innerHTML = 'Original: [1,2,3,4,5]<br>Slice(1,4): [' + result + ']'">Slice</button>
+                        <div id="arraySliceResult" class="demo-output">Click to slice array</div>
+                    </div>
+                </div>
+
+                <!-- splice -->
+                <div class="item-card">
+                    <div class="item-name">splice()</div>
+                    <div class="item-desc">Adds/removes elements (modifies original).</div>
+                    <div class="item-example">[1,2,3,4].splice(1,2,5,6) → removes 2,3 and adds 5,6</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let removed = arr.splice(1,2,6,7); document.getElementById('spliceResult').innerHTML = 'After splice: [' + arr + '] (removed: [' + removed + '])'">Splice</button>
+                        <div id="spliceResult" class="demo-output">Click to splice array</div>
+                    </div>
+                </div>
+
+                <!-- indexOf / lastIndexOf (array) -->
+                <div class="item-card">
+                    <div class="item-name">indexOf() / lastIndexOf()</div>
+                    <div class="item-desc">Finds index of element in array.</div>
+                    <div class="item-example">[1,2,3,2].indexOf(2) → 1</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,2,4,2]; document.getElementById('arrayIndexOfResult').innerHTML = 'Array: [1,2,3,2,4,2]<br>indexOf(2): ' + arr.indexOf(2) + '<br>lastIndexOf(2): ' + arr.lastIndexOf(2)">Find</button>
+                        <div id="arrayIndexOfResult" class="demo-output">Click to find indices</div>
+                    </div>
+                </div>
+
+                <!-- includes (array) -->
+                <div class="item-card">
+                    <div class="item-name">includes() (array)</div>
+                    <div class="item-desc">Checks if array contains element.</div>
+                    <div class="item-example">[1,2,3].includes(2) → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="arrayIncludesSearch" value="3">
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let search = parseInt(document.getElementById('arrayIncludesSearch').value); document.getElementById('arrayIncludesResult').innerHTML = 'Array: [1,2,3,4,5]<br>Includes ' + search + '? ' + arr.includes(search)">Check</button>
+                        <div id="arrayIncludesResult" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- reverse -->
+                <div class="item-card">
+                    <div class="item-name">reverse()</div>
+                    <div class="item-desc">Reverses array in place.</div>
+                    <div class="item-example">[1,2,3].reverse() → [3,2,1]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; arr.reverse(); document.getElementById('reverseResult').innerHTML = 'Reversed: [' + arr + ']'">Reverse</button>
+                        <div id="reverseResult" class="demo-output">Click to reverse array</div>
+                    </div>
+                </div>
+
+                <!-- sort -->
+                <div class="item-card">
+                    <div class="item-name">sort()</div>
+                    <div class="item-desc">Sorts array elements.</div>
+                    <div class="item-example">[3,1,4,2].sort() → [1,2,3,4]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [3,1,4,2,5]; let sorted = [...arr].sort((a,b) => a-b); document.getElementById('sortResult').innerHTML = 'Original: [3,1,4,2,5]<br>Sorted: [' + sorted + ']'">Sort</button>
+                        <div id="sortResult" class="demo-output">Click to sort array</div>
+                    </div>
+                </div>
+
+                <!-- forEach -->
+                <div class="item-card">
+                    <div class="item-name">forEach()</div>
+                    <div class="item-desc">Executes function for each element.</div>
+                    <div class="item-example">[1,2,3].forEach(x => console.log(x))</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let result = []; [1,2,3,4].forEach(x => result.push(x * 2)); document.getElementById('forEachResult').innerHTML = 'Original: [1,2,3,4]<br>Doubled: [' + result + ']'">ForEach</button>
+                        <div id="forEachResult" class="demo-output">Click to run forEach</div>
+                    </div>
+                </div>
+
+                <!-- map -->
+                <div class="item-card">
+                    <div class="item-name">map()</div>
+                    <div class="item-desc">Creates new array with transformed elements.</div>
+                    <div class="item-example">[1,2,3].map(x => x * 2) → [2,4,6]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4]; let mapped = arr.map(x => x * x); document.getElementById('mapResult').innerHTML = 'Original: [1,2,3,4]<br>Squared: [' + mapped + ']'">Map (Square)</button>
+                        <div id="mapResult" class="demo-output">Click to map array</div>
+                    </div>
+                </div>
+
+                <!-- filter -->
+                <div class="item-card">
+                    <div class="item-name">filter()</div>
+                    <div class="item-desc">Creates array with elements that pass test.</div>
+                    <div class="item-example">[1,2,3,4].filter(x => x > 2) → [3,4]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5,6]; let filtered = arr.filter(x => x % 2 === 0); document.getElementById('filterResult').innerHTML = 'Original: [1,2,3,4,5,6]<br>Even numbers: [' + filtered + ']'">Filter (Even)</button>
+                        <div id="filterResult" class="demo-output">Click to filter array</div>
+                    </div>
+                </div>
+
+                <!-- reduce -->
+                <div class="item-card">
+                    <div class="item-name">reduce()</div>
+                    <div class="item-desc">Reduces array to single value.</div>
+                    <div class="item-example">[1,2,3,4].reduce((acc, val) => acc + val, 0) → 10</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let sum = arr.reduce((acc, val) => acc + val, 0); document.getElementById('reduceResult').innerHTML = 'Array: [1,2,3,4,5]<br>Sum: ' + sum">Sum</button>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let product = arr.reduce((acc, val) => acc * val, 1); document.getElementById('reduceResult').innerHTML = 'Array: [1,2,3,4,5]<br>Product: ' + product">Product</button>
+                        <div id="reduceResult" class="demo-output">Click to reduce array</div>
+                    </div>
+                </div>
+
+                <!-- find -->
+                <div class="item-card">
+                    <div class="item-name">find()</div>
+                    <div class="item-desc">Returns first element that passes test.</div>
+                    <div class="item-example">[1,2,3,4].find(x => x > 2) → 3</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [5,12,8,130,44]; let found = arr.find(x => x > 10); document.getElementById('findResult').innerHTML = 'Array: [5,12,8,130,44]<br>First > 10: ' + found">Find</button>
+                        <div id="findResult" class="demo-output">Click to find element</div>
+                    </div>
+                </div>
+
+                <!-- findIndex -->
+                <div class="item-card">
+                    <div class="item-name">findIndex()</div>
+                    <div class="item-desc">Returns index of first element that passes test.</div>
+                    <div class="item-example">[1,2,3,4].findIndex(x => x > 2) → 2</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [5,12,8,130,44]; let index = arr.findIndex(x => x > 10); document.getElementById('findIndexResult').innerHTML = 'Array: [5,12,8,130,44]<br>First index > 10: ' + index">Find Index</button>
+                        <div id="findIndexResult" class="demo-output">Click to find index</div>
+                    </div>
+                </div>
+
+                <!-- some -->
+                <div class="item-card">
+                    <div class="item-name">some()</div>
+                    <div class="item-desc">Checks if any element passes test.</div>
+                    <div class="item-example">[1,2,3].some(x => x > 2) → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; let hasEven = arr.some(x => x % 2 === 0); document.getElementById('someResult').innerHTML = 'Array: [1,2,3,4,5]<br>Has even number? ' + hasEven">Some</button>
+                        <div id="someResult" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- every -->
+                <div class="item-card">
+                    <div class="item-name">every()</div>
+                    <div class="item-desc">Checks if all elements pass test.</div>
+                    <div class="item-example">[2,4,6].every(x => x % 2 === 0) → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [2,4,6,8]; let allEven = arr.every(x => x % 2 === 0); document.getElementById('everyResult').innerHTML = 'Array: [2,4,6,8]<br>All even? ' + allEven">Every</button>
+                        <div id="everyResult" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+
+                <!-- flat -->
+                <div class="item-card">
+                    <div class="item-name">flat()</div>
+                    <div class="item-desc">Flattens nested arrays.</div>
+                    <div class="item-example">[1,[2,3],4].flat() → [1,2,3,4]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,[2,3],[4,[5,6]]]; let flat = arr.flat(2); document.getElementById('flatResult').innerHTML = 'Original: [1,[2,3],[4,[5,6]]]<br>Flattened: [' + flat + ']'">Flatten</button>
+                        <div id="flatResult" class="demo-output">Click to flatten</div>
+                    </div>
+                </div>
+
+                <!-- flatMap -->
+                <div class="item-card">
+                    <div class="item-name">flatMap()</div>
+                    <div class="item-desc">Maps then flattens one level.</div>
+                    <div class="item-example">[1,2].flatMap(x => [x, x*2]) → [1,2,2,4]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3]; let flatMapped = arr.flatMap(x => [x, x * 10]); document.getElementById('flatMapResult').innerHTML = 'Original: [1,2,3]<br>FlatMap: [' + flatMapped + ']'">FlatMap</button>
+                        <div id="flatMapResult" class="demo-output">Click to flatMap</div>
+                    </div>
+                </div>
+
+                <!-- fill -->
+                <div class="item-card">
+                    <div class="item-name">fill()</div>
+                    <div class="item-desc">Fills array with static value.</div>
+                    <div class="item-example">[1,2,3].fill(0) → [0,0,0]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let arr = [1,2,3,4,5]; arr.fill(9, 1, 4); document.getElementById('fillResult').innerHTML = 'Fill(9,1,4): [' + arr + ']'">Fill</button>
+                        <div id="fillResult" class="demo-output">Click to fill array</div>
+                    </div>
+                </div>
+
+                <!-- Array.from -->
+                <div class="item-card">
+                    <div class="item-name">Array.from()</div>
+                    <div class="item-desc">Creates array from iterable or array-like.</div>
+                    <div class="item-example">Array.from("Hello") → ["H","e","l","l","o"]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="fromInput" value="Hello">
+                        <button class="btn small" onclick="let str = document.getElementById('fromInput').value; let arr = Array.from(str); document.getElementById('fromResult').innerHTML = 'Array: [' + arr.join(', ') + ']'">Array.from()</button>
+                        <div id="fromResult" class="demo-output">Click to create array from string</div>
+                    </div>
+                </div>
+
+                <!-- Array.of -->
+                <div class="item-card">
+                    <div class="item-name">Array.of()</div>
+                    <div class="item-desc">Creates array from arguments.</div>
+                    <div class="item-example">Array.of(1,2,3) → [1,2,3]</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="ofInput" value="1,2,3,4">
+                        <button class="btn small" onclick="let nums = document.getElementById('ofInput').value.split(',').map(Number); let arr = Array.of(...nums); document.getElementById('ofResult').innerHTML = 'Array: [' + arr.join(', ') + ']'">Array.of()</button>
+                        <div id="ofResult" class="demo-output">Click to create array</div>
+                    </div>
+                </div>
+
+                <!-- Array.isArray -->
+                <div class="item-card">
+                    <div class="item-name">Array.isArray()</div>
+                    <div class="item-desc">Checks if value is an array.</div>
+                    <div class="item-example">Array.isArray([1,2]) → true</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('isArrayResult').innerHTML = 'Array.isArray([1,2]): ' + Array.isArray([1,2]) + '<br>Array.isArray(\"hello\"): ' + Array.isArray('hello') + '<br>Array.isArray({}): ' + Array.isArray({})">Check</button>
+                        <div id="isArrayResult" class="demo-output">Click to check</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. MATH OBJECT -->
+        <section id="math" class="category-card">
+            <h2 class="category-title">🧮 5. Math Object</h2>
+            
+            <div class="items-grid">
+                <!-- Math constants -->
+                <div class="item-card">
+                    <div class="item-name">Math.PI, Math.E, etc.</div>
+                    <div class="item-desc">Mathematical constants.</div>
+                    <div class="item-example">Math.PI → 3.14159...</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('mathConstantsResult').innerHTML = 'Math.PI: ' + Math.PI + '<br>Math.E: ' + Math.E + '<br>Math.LN2: ' + Math.LN2 + '<br>Math.LN10: ' + Math.LN10 + '<br>Math.SQRT2: ' + Math.SQRT2">Show Constants</button>
+                        <div id="mathConstantsResult" class="demo-output">Click to see constants</div>
+                    </div>
+                </div>
+
+                <!-- Math.random -->
+                <div class="item-card">
+                    <div class="item-name">Math.random()</div>
+                    <div class="item-desc">Returns random number between 0-1.</div>
+                    <div class="item-example">Math.random() → 0.123456...</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('randomResult').innerHTML = 'Random: ' + Math.random()">Get Random</button>
+                        <button class="btn small" onclick="document.getElementById('randomResult').innerHTML = 'Random 1-10: ' + Math.floor(Math.random() * 10 + 1)">Random 1-10</button>
+                        <div id="randomResult" class="demo-output">Click to generate random</div>
+                    </div>
+                </div>
+
+                <!-- Math.round / floor / ceil -->
+                <div class="item-card">
+                    <div class="item-name">round() / floor() / ceil()</div>
+                    <div class="item-desc">Rounds numbers.</div>
+                    <div class="item-example">Math.round(4.7) → 5</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="roundInput" value="4.7" step="0.1">
+                        <button class="btn small" onclick="let num = parseFloat(document.getElementById('roundInput').value); document.getElementById('roundResult').innerHTML = 'Number: ' + num + '<br>round(): ' + Math.round(num) + '<br>floor(): ' + Math.floor(num) + '<br>ceil(): ' + Math.ceil(num)">Round</button>
+                        <div id="roundResult" class="demo-output">Click to round</div>
+                    </div>
+                </div>
+
+                <!-- Math.abs -->
+                <div class="item-card">
+                    <div class="item-name">Math.abs()</div>
+                    <div class="item-desc">Absolute value.</div>
+                    <div class="item-example">Math.abs(-5) → 5</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="absInput" value="-10">
+                        <button class="btn small" onclick="document.getElementById('absResult').innerHTML = 'abs(' + document.getElementById('absInput').value + ') = ' + Math.abs(parseFloat(document.getElementById('absInput').value))">Absolute</button>
+                        <div id="absResult" class="demo-output">Click to get absolute</div>
+                    </div>
+                </div>
+
+                <!-- Math.max / min -->
+                <div class="item-card">
+                    <div class="item-name">Math.max() / Math.min()</div>
+                    <div class="item-desc">Finds maximum/minimum.</div>
+                    <div class="item-example">Math.max(1,5,3) → 5</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="maxInput" value="5,2,8,1,9">
+                        <button class="btn small" onclick="let nums = document.getElementById('maxInput').value.split(',').map(Number); document.getElementById('maxResult').innerHTML = 'Numbers: ' + nums.join(', ') + '<br>Max: ' + Math.max(...nums) + '<br>Min: ' + Math.min(...nums)">Find</button>
+                        <div id="maxResult" class="demo-output">Click to find max/min</div>
+                    </div>
+                </div>
+
+                <!-- Math.pow / sqrt -->
+                <div class="item-card">
+                    <div class="item-name">Math.pow() / Math.sqrt()</div>
+                    <div class="item-desc">Power and square root.</div>
+                    <div class="item-example">Math.pow(2,3) → 8<br>Math.sqrt(16) → 4</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="powBase" value="2">
+                        <input type="number" id="powExponent" value="3">
+                        <button class="btn small" onclick="let base = parseFloat(document.getElementById('powBase').value); let exp = parseFloat(document.getElementById('powExponent').value); document.getElementById('powResult').innerHTML = base + '^' + exp + ' = ' + Math.pow(base, exp)">Power</button>
+                        <input type="number" id="sqrtInput" value="16">
+                        <button class="btn small" onclick="document.getElementById('powResult').innerHTML = 'sqrt(' + document.getElementById('sqrtInput').value + ') = ' + Math.sqrt(parseFloat(document.getElementById('sqrtInput').value))">Square Root</button>
+                        <div id="powResult" class="demo-output">Click to calculate</div>
+                    </div>
+                </div>
+
+                <!-- Math.sin / cos / tan -->
+                <div class="item-card">
+                    <div class="item-name">Math.sin() / cos() / tan()</div>
+                    <div class="item-desc">Trigonometric functions.</div>
+                    <div class="item-example">Math.sin(Math.PI/2) → 1</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="trigInput" value="90">
+                        <select id="trigUnit">
+                            <option value="deg">Degrees</option>
+                            <option value="rad">Radians</option>
+                        </select>
+                        <button class="btn small" onclick="let val = parseFloat(document.getElementById('trigInput').value); let unit = document.getElementById('trigUnit').value; let rad = unit === 'deg' ? val * Math.PI/180 : val; document.getElementById('trigResult').innerHTML = 'sin(' + val + (unit === 'deg' ? '°' : ' rad') + ') = ' + Math.sin(rad).toFixed(4) + '<br>cos(' + val + ') = ' + Math.cos(rad).toFixed(4) + '<br>tan(' + val + ') = ' + Math.tan(rad).toFixed(4)">Calculate</button>
+                        <div id="trigResult" class="demo-output">Click to calculate trig</div>
+                    </div>
+                </div>
+
+                <!-- Math.log / log10 / log2 -->
+                <div class="item-card">
+                    <div class="item-name">Math.log() / log10() / log2()</div>
+                    <div class="item-desc">Logarithm functions.</div>
+                    <div class="item-example">Math.log(10) → 2.302...</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="logInput" value="10">
+                        <button class="btn small" onclick="let num = parseFloat(document.getElementById('logInput').value); document.getElementById('logResult').innerHTML = 'log(' + num + ') = ' + Math.log(num).toFixed(4) + '<br>log10(' + num + ') = ' + Math.log10(num).toFixed(4) + '<br>log2(' + num + ') = ' + Math.log2(num).toFixed(4)">Calculate Logs</button>
+                        <div id="logResult" class="demo-output">Click to calculate logs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DATE OBJECT -->
+        <section id="dates" class="category-card">
+            <h2 class="category-title">📅 6. Date Object</h2>
+            
+            <div class="items-grid">
+                <!-- Creating dates -->
+                <div class="item-card">
+                    <div class="item-name">new Date()</div>
+                    <div class="item-desc">Creates date object.</div>
+                    <div class="item-example">new Date() → current date/time</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('dateCreateResult').innerHTML = 'Current date: ' + new Date()">Get Current Date</button>
+                        <button class="btn small" onclick="document.getElementById('dateCreateResult').innerHTML = 'Specific date: ' + new Date('2024-01-15')">Specific Date</button>
+                        <div id="dateCreateResult" class="demo-output">Click to create dates</div>
+                    </div>
+                </div>
+
+                <!-- get methods -->
+                <div class="item-card">
+                    <div class="item-name">get Methods</div>
+                    <div class="item-desc">getFullYear(), getMonth(), getDate(), etc.</div>
+                    <div class="item-example">date.getFullYear() → 2024</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let d = new Date(); document.getElementById('getDateResult').innerHTML = 'Full Year: ' + d.getFullYear() + '<br>Month: ' + (d.getMonth()+1) + '<br>Date: ' + d.getDate() + '<br>Day: ' + d.getDay() + '<br>Hours: ' + d.getHours() + '<br>Minutes: ' + d.getMinutes() + '<br>Seconds: ' + d.getSeconds()">Get Date Parts</button>
+                        <div id="getDateResult" class="demo-output">Click to get date parts</div>
+                    </div>
+                </div>
+
+                <!-- getTime / timestamp -->
+                <div class="item-card">
+                    <div class="item-name">getTime() / now()</div>
+                    <div class="item-desc">Timestamps in milliseconds.</div>
+                    <div class="item-example">Date.now() → 1700000000000</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('timestampResult').innerHTML = 'Date.now(): ' + Date.now() + '<br>new Date().getTime(): ' + new Date().getTime()">Get Timestamp</button>
+                        <div id="timestampResult" class="demo-output">Click to get timestamp</div>
+                    </div>
+                </div>
+
+                <!-- set methods -->
+                <div class="item-card">
+                    <div class="item-name">set Methods</div>
+                    <div class="item-desc">Modify date components.</div>
+                    <div class="item-example">date.setFullYear(2025)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let d = new Date(); d.setFullYear(2025); document.getElementById('setDateResult').innerHTML = 'Original date: ' + new Date() + '<br>After setFullYear(2025): ' + d">Modify Date</button>
+                        <div id="setDateResult" class="demo-output">Click to modify date</div>
+                    </div>
+                </div>
+
+                <!-- toLocaleDateString -->
+                <div class="item-card">
+                    <div class="item-name">toLocaleDateString()</div>
+                    <div class="item-desc">Formats date according to locale.</div>
+                    <div class="item-example">date.toLocaleDateString('en-US')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let d = new Date(); document.getElementById('localeResult').innerHTML = 'US: ' + d.toLocaleDateString('en-US') + '<br>UK: ' + d.toLocaleDateString('en-GB') + '<br>JP: ' + d.toLocaleDateString('ja-JP') + '<br>DE: ' + d.toLocaleDateString('de-DE')">Format Date</button>
+                        <div id="localeResult" class="demo-output">Click to format date</div>
+                    </div>
+                </div>
+
+                <!-- toISOString -->
+                <div class="item-card">
+                    <div class="item-name">toISOString()</div>
+                    <div class="item-desc">ISO 8601 formatted string.</div>
+                    <div class="item-example">date.toISOString() → "2024-01-15T..."</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('isoResult').innerHTML = 'ISO String: ' + new Date().toISOString()">Get ISO</button>
+                        <div id="isoResult" class="demo-output">Click to get ISO string</div>
+                    </div>
+                </div>
+
+                <!-- Date.parse -->
+                <div class="item-card">
+                    <div class="item-name">Date.parse()</div>
+                    <div class="item-desc">Parses date string to timestamp.</div>
+                    <div class="item-example">Date.parse('2024-01-15')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="parseDateInput" value="2024-01-15">
+                        <button class="btn small" onclick="let parsed = Date.parse(document.getElementById('parseDateInput').value); document.getElementById('parseDateResult').innerHTML = 'Parsed: ' + parsed + (isNaN(parsed) ? ' (invalid)' : '')">Parse Date</button>
+                        <div id="parseDateResult" class="demo-output">Click to parse date</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. JSON METHODS -->
+        <section class="category-card">
+            <h2 class="category-title">🔄 7. JSON Methods</h2>
+            
+            <div class="items-grid">
+                <!-- JSON.stringify -->
+                <div class="item-card">
+                    <div class="item-name">JSON.stringify()</div>
+                    <div class="item-desc">Converts object to JSON string.</div>
+                    <div class="item-example">JSON.stringify({name:'John', age:30})</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let obj = {name: 'John', age: 30, city: 'New York'}; document.getElementById('stringifyResult').innerHTML = 'Object: ' + JSON.stringify(obj)">Stringify</button>
+                        <div id="stringifyResult" class="demo-output">Click to stringify</div>
+                    </div>
+                </div>
+
+                <!-- JSON.parse -->
+                <div class="item-card">
+                    <div class="item-name">JSON.parse()</div>
+                    <div class="item-desc">Parses JSON string to object.</div>
+                    <div class="item-example">JSON.parse('{"name":"John"}')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="parseJsonInput" value='{"name":"John","age":30}'>
+                        <button class="btn small" onclick="try { let obj = JSON.parse(document.getElementById('parseJsonInput').value); document.getElementById('parseJsonResult').innerHTML = 'Parsed: name=' + obj.name + ', age=' + obj.age; } catch(e) { document.getElementById('parseJsonResult').innerHTML = 'Error: ' + e.message; }">Parse JSON</button>
+                        <div id="parseJsonResult" class="demo-output">Click to parse JSON</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MAP OBJECT -->
+        <section class="category-card">
+            <h2 class="category-title">🗺️ 8. Map Object</h2>
+            
+            <div class="items-grid">
+                <!-- Map methods -->
+                <div class="item-card">
+                    <div class="item-name">Map methods</div>
+                    <div class="item-desc">set(), get(), has(), delete(), clear()</div>
+                    <div class="item-example">map.set('key', 'value')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let map = new Map(); map.set('name', 'John'); map.set('age', 30); map.set('city', 'NYC'); document.getElementById('mapResult').innerHTML = 'Map size: ' + map.size + '<br>get(\'name\'): ' + map.get('name') + '<br>has(\'age\'): ' + map.has('age') + '<br>keys: ' + Array.from(map.keys()).join(', ') + '<br>values: ' + Array.from(map.values()).join(', ')">Map Demo</button>
+                        <div id="mapResult" class="demo-output">Click to see Map demo</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. SET OBJECT -->
+        <section class="category-card">
+            <h2 class="category-title">🎯 9. Set Object</h2>
+            
+            <div class="items-grid">
+                <!-- Set methods -->
+                <div class="item-card">
+                    <div class="item-name">Set methods</div>
+                    <div class="item-desc">add(), has(), delete(), clear()</div>
+                    <div class="item-example">set.add(1).add(2).add(3)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let set = new Set(); set.add(1); set.add(2); set.add(3); set.add(2); // duplicate ignored; document.getElementById('setResult').innerHTML = 'Set size: ' + set.size + '<br>has(2): ' + set.has(2) + '<br>has(5): ' + set.has(5) + '<br>values: ' + Array.from(set.values()).join(', ')">Set Demo</button>
+                        <div id="setResult" class="demo-output">Click to see Set demo</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. PROMISE OBJECT -->
+        <section class="category-card">
+            <h2 class="category-title">⏳ 10. Promise Object</h2>
+            
+            <div class="items-grid">
+                <!-- Promise.resolve / reject -->
+                <div class="item-card">
+                    <div class="item-name">Promise.resolve() / reject()</div>
+                    <div class="item-desc">Creates resolved/rejected promises.</div>
+                    <div class="item-example">Promise.resolve('done')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="Promise.resolve('Success!').then(result => document.getElementById('promiseResult').innerHTML = 'Resolved: ' + result)">Resolved Promise</button>
+                        <button class="btn small" onclick="Promise.reject('Error!').catch(error => document.getElementById('promiseResult').innerHTML = 'Rejected: ' + error)">Rejected Promise</button>
+                        <div id="promiseResult" class="demo-output">Click to see Promise</div>
+                    </div>
+                </div>
+
+                <!-- Promise.all -->
+                <div class="item-card">
+                    <div class="item-name">Promise.all()</div>
+                    <div class="item-desc">Waits for all promises to resolve.</div>
+                    <div class="item-example">Promise.all([p1, p2, p3])</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let p1 = Promise.resolve(1); let p2 = Promise.resolve(2); let p3 = Promise.resolve(3); Promise.all([p1, p2, p3]).then(results => document.getElementById('promiseAllResult').innerHTML = 'All resolved: ' + results.join(', '))">Promise.all</button>
+                        <div id="promiseAllResult" class="demo-output">Click to see Promise.all</div>
+                    </div>
+                </div>
+
+                <!-- Promise.race -->
+                <div class="item-card">
+                    <div class="item-name">Promise.race()</div>
+                    <div class="item-desc">Returns first promise to settle.</div>
+                    <div class="item-example">Promise.race([p1, p2])</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let fast = new Promise(resolve => setTimeout(() => resolve('fast'), 100)); let slow = new Promise(resolve => setTimeout(() => resolve('slow'), 500)); Promise.race([fast, slow]).then(result => document.getElementById('promiseRaceResult').innerHTML = 'First: ' + result)">Promise.race</button>
+                        <div id="promiseRaceResult" class="demo-output">Click to see Promise.race</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. DOM METHODS (CRITICAL FOR HTML INTERACTION) -->
+        <section id="dom" class="category-card">
+            <h2 class="category-title">🌲 11. DOM Methods (Connects JS to HTML)</h2>
+            <p class="item-desc">These methods allow JavaScript to interact with HTML elements - the bridge between your JS code and the webpage!</p>
+            
+            <div class="items-grid">
+                <!-- getElementById -->
+                <div class="item-card">
+                    <div class="item-name">document.getElementById()</div>
+                    <div class="item-desc">Gets element by ID attribute.</div>
+                    <div class="item-example">document.getElementById('header')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="demoElement">This text will change!</p>
+                        <button class="btn small" onclick="document.getElementById('demoElement').innerHTML = 'Changed by getElementById()!'">Change Text</button>
+                        <button class="btn small" onclick="document.getElementById('demoElement').style.color = 'red'">Make Red</button>
+                    </div>
+                </div>
+
+                <!-- getElementsByClassName -->
+                <div class="item-card">
+                    <div class="item-name">document.getElementsByClassName()</div>
+                    <div class="item-desc">Gets elements by class name (returns HTMLCollection).</div>
+                    <div class="item-example">document.getElementsByClassName('item')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p class="demoClass">Item 1</p>
+                        <p class="demoClass">Item 2</p>
+                        <p class="demoClass">Item 3</p>
+                        <button class="btn small" onclick="let items = document.getElementsByClassName('demoClass'); for(let i = 0; i < items.length; i++) { items[i].style.backgroundColor = 'yellow'; }">Highlight All</button>
+                    </div>
+                </div>
+
+                <!-- getElementsByTagName -->
+                <div class="item-card">
+                    <div class="item-name">document.getElementsByTagName()</div>
+                    <div class="item-desc">Gets elements by tag name.</div>
+                    <div class="item-example">document.getElementsByTagName('p')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p>Paragraph 1</p>
+                        <p>Paragraph 2</p>
+                        <span>Span (not affected)</span>
+                        <p>Paragraph 3</p>
+                        <button class="btn small" onclick="let paras = document.getElementsByTagName('p'); for(let i = 0; i < paras.length; i++) { paras[i].style.fontWeight = 'bold'; }">Bold All Paragraphs</button>
+                    </div>
+                </div>
+
+                <!-- querySelector -->
+                <div class="item-card">
+                    <div class="item-name">document.querySelector()</div>
+                    <div class="item-desc">Returns FIRST element matching CSS selector.</div>
+                    <div class="item-example">document.querySelector('.container p:first-child')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div class="query-demo">
+                            <p>First paragraph</p>
+                            <p>Second paragraph</p>
+                            <p>Third paragraph</p>
+                        </div>
+                        <button class="btn small" onclick="document.querySelector('.query-demo p:first-child').style.color = 'blue'">First Paragraph Blue</button>
+                        <button class="btn small" onclick="document.querySelector('.query-demo p:last-child').style.color = 'green'">Last Paragraph Green</button>
+                    </div>
+                </div>
+
+                <!-- querySelectorAll -->
+                <div class="item-card">
+                    <div class="item-name">document.querySelectorAll()</div>
+                    <div class="item-desc">Returns ALL elements matching CSS selector.</div>
+                    <div class="item-example">document.querySelectorAll('.item')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div class="queryAll-demo">
+                            <span class="target">Target 1</span>
+                            <span class="target">Target 2</span>
+                            <span class="target">Target 3</span>
+                        </div>
+                        <button class="btn small" onclick="let elements = document.querySelectorAll('.target'); elements.forEach(el => el.style.backgroundColor = 'lightgreen');">Green All Targets</button>
+                    </div>
+                </div>
+
+                <!-- createElement -->
+                <div class="item-card">
+                    <div class="item-name">document.createElement()</div>
+                    <div class="item-desc">Creates a new HTML element.</div>
+                    <div class="item-example">document.createElement('div')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div id="createDemo"></div>
+                        <button class="btn small" onclick="let newBtn = document.createElement('button'); newBtn.textContent = 'I was created!'; newBtn.className = 'btn small'; newBtn.onclick = function() { alert('Dynamic button clicked!'); }; document.getElementById('createDemo').appendChild(newBtn);">Create New Button</button>
+                    </div>
+                </div>
+
+                <!-- appendChild -->
+                <div class="item-card">
+                    <div class="item-name">appendChild()</div>
+                    <div class="item-desc">Adds a node as last child.</div>
+                    <div class="item-example">parent.appendChild(child)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <ul id="appendDemo">
+                            <li>Existing item</li>
+                        </ul>
+                        <button class="btn small" onclick="let newItem = document.createElement('li'); newItem.textContent = 'New item ' + (document.querySelectorAll('#appendDemo li').length + 1); document.getElementById('appendDemo').appendChild(newItem);">Add Item</button>
+                    </div>
+                </div>
+
+                <!-- insertBefore -->
+                <div class="item-card">
+                    <div class="item-name">insertBefore()</div>
+                    <div class="item-desc">Inserts node before reference node.</div>
+                    <div class="item-example">parent.insertBefore(newNode, referenceNode)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <ul id="insertDemo">
+                            <li>First</li>
+                            <li>Second</li>
+                            <li>Third</li>
+                        </ul>
+                        <button class="btn small" onclick="let list = document.getElementById('insertDemo'); let newItem = document.createElement('li'); newItem.textContent = 'INSERTED'; list.insertBefore(newItem, list.children[1]);">Insert Before Second</button>
+                    </div>
+                </div>
+
+                <!-- removeChild -->
+                <div class="item-card">
+                    <div class="item-name">removeChild()</div>
+                    <div class="item-desc">Removes a child node.</div>
+                    <div class="item-example">parent.removeChild(child)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <ul id="removeDemo">
+                            <li>Item 1</li>
+                            <li id="removeMe">Item 2 (removable)</li>
+                            <li>Item 3</li>
+                        </ul>
+                        <button class="btn small" onclick="let parent = document.getElementById('removeDemo'); let child = document.getElementById('removeMe'); if(child) parent.removeChild(child);">Remove Item 2</button>
+                    </div>
+                </div>
+
+                <!-- replaceChild -->
+                <div class="item-card">
+                    <div class="item-name">replaceChild()</div>
+                    <div class="item-desc">Replaces a child node.</div>
+                    <div class="item-example">parent.replaceChild(newNode, oldNode)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div id="replaceDemo">
+                            <span id="oldSpan">Old text</span>
+                        </div>
+                        <button class="btn small" onclick="let parent = document.getElementById('replaceDemo'); let old = document.getElementById('oldSpan'); let newSpan = document.createElement('span'); newSpan.textContent = 'NEW TEXT!'; newSpan.style.color = 'red'; parent.replaceChild(newSpan, old);">Replace Text</button>
+                    </div>
+                </div>
+
+                <!-- setAttribute -->
+                <div class="item-card">
+                    <div class="item-name">setAttribute()</div>
+                    <div class="item-desc">Sets an attribute on element.</div>
+                    <div class="item-example">element.setAttribute('class', 'highlight')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="attrDemo">This paragraph will get attributes</p>
+                        <button class="btn small" onclick="document.getElementById('attrDemo').setAttribute('title', 'This is a tooltip!')">Add Title</button>
+                        <button class="btn small" onclick="document.getElementById('attrDemo').setAttribute('style', 'color: blue; font-weight: bold;')">Add Style</button>
+                    </div>
+                </div>
+
+                <!-- getAttribute -->
+                <div class="item-card">
+                    <div class="item-name">getAttribute()</div>
+                    <div class="item-desc">Gets attribute value.</div>
+                    <div class="item-example">element.getAttribute('class')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="getAttrDemo" class="test-class" data-info="secret">Check attributes</p>
+                        <button class="btn small" onclick="let value = document.getElementById('getAttrDemo').getAttribute('class'); document.getElementById('getAttrOutput').innerHTML = 'Class: ' + value;">Get Class</button>
+                        <button class="btn small" onclick="let value = document.getElementById('getAttrDemo').getAttribute('data-info'); document.getElementById('getAttrOutput').innerHTML = 'data-info: ' + value;">Get data-info</button>
+                        <div id="getAttrOutput" class="demo-output">Click to get attributes</div>
+                    </div>
+                </div>
+
+                <!-- classList -->
+                <div class="item-card">
+                    <div class="item-name">classList</div>
+                    <div class="item-desc">add(), remove(), toggle(), contains()</div>
+                    <div class="item-example">element.classList.add('active')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="classListDemo" style="padding: 1rem; transition: all 0.3s;">This text changes classes</p>
+                        <button class="btn small" onclick="document.getElementById('classListDemo').classList.toggle('highlight')">Toggle Highlight</button>
+                        <button class="btn small" onclick="document.getElementById('classListDemo').classList.toggle('bold')">Toggle Bold</button>
+                        <button class="btn small" onclick="document.getElementById('classListDemo').classList.add('big-font')">Add Big Font</button>
+                        <button class="btn small" onclick="document.getElementById('classListDemo').classList.remove('big-font')">Remove Big Font</button>
+                        <style>
+                            .highlight { background-color: yellow; }
+                            .bold { font-weight: bold; }
+                            .big-font { font-size: 24px; }
+                        </style>
+                    </div>
+                </div>
+
+                <!-- innerHTML / textContent -->
+                <div class="item-card">
+                    <div class="item-name">innerHTML / textContent</div>
+                    <div class="item-desc">Get/set HTML or text content.</div>
+                    <div class="item-example">element.innerHTML = '&lt;b&gt;bold&lt;/b&gt;'</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div id="contentDemo">Original content</div>
+                        <button class="btn small" onclick="document.getElementById('contentDemo').innerHTML = '<b>Bold HTML</b>'">Set innerHTML</button>
+                        <button class="btn small" onclick="document.getElementById('contentDemo').textContent = '<b>Plain text only</b>'">Set textContent</button>
+                    </div>
+                </div>
+
+                <!-- style property -->
+                <div class="item-card">
+                    <div class="item-name">element.style</div>
+                    <div class="item-desc">Set inline CSS styles.</div>
+                    <div class="item-example">element.style.backgroundColor = 'red'</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="styleDemo">Change my style!</p>
+                        <button class="btn small" onclick="document.getElementById('styleDemo').style.color = 'blue'">Blue</button>
+                        <button class="btn small" onclick="document.getElementById('styleDemo').style.backgroundColor = 'yellow'">Yellow BG</button>
+                        <button class="btn small" onclick="document.getElementById('styleDemo').style.fontSize = '24px'">Bigger</button>
+                        <button class="btn small" onclick="document.getElementById('styleDemo').style.transform = 'rotate(5deg)'">Rotate</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. EVENT METHODS -->
+        <section id="events" class="category-card">
+            <h2 class="category-title">⚡ 12. Event Methods</h2>
+            
+            <div class="items-grid">
+                <!-- addEventListener -->
+                <div class="item-card">
+                    <div class="item-name">addEventListener()</div>
+                    <div class="item-desc">Attaches event handler.</div>
+                    <div class="item-example">element.addEventListener('click', myFunction)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button id="eventBtn" class="btn small">Click me!</button>
+                        <p id="eventOutput">Waiting for click...</p>
+                        <script>
+                            document.getElementById('eventBtn')?.addEventListener('click', function() {
+                                document.getElementById('eventOutput').innerHTML = 'Button clicked at ' + new Date().toLocaleTimeString();
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <!-- removeEventListener -->
+                <div class="item-card">
+                    <div class="item-name">removeEventListener()</div>
+                    <div class="item-desc">Removes event handler.</div>
+                    <div class="item-example">element.removeEventListener('click', myFunction)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button id="removeEventBtn" class="btn small">Click me (active)</button>
+                        <button id="disableBtn" class="btn small">Disable listener</button>
+                        <p id="removeEventOutput">Waiting...</p>
+                        <script>
+                            function handleClick() {
+                                document.getElementById('removeEventOutput').innerHTML = 'Clicked at ' + new Date().toLocaleTimeString();
+                            }
+                            let btn = document.getElementById('removeEventBtn');
+                            btn?.addEventListener('click', handleClick);
+                            document.getElementById('disableBtn')?.addEventListener('click', function() {
+                                btn?.removeEventListener('click', handleClick);
+                                document.getElementById('removeEventOutput').innerHTML = 'Listener removed!';
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <!-- Event Object -->
+                <div class="item-card">
+                    <div class="item-name">Event Object</div>
+                    <div class="item-desc">Contains event information.</div>
+                    <div class="item-example">event.type, event.target, event.preventDefault()</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="eventInput" placeholder="Type something">
+                        <button id="eventInfoBtn" class="btn small">Get Event Info</button>
+                        <div id="eventInfoOutput" class="demo-output"></div>
+                        <script>
+                            document.getElementById('eventInfoBtn')?.addEventListener('click', function(e) {
+                                document.getElementById('eventInfoOutput').innerHTML = 'Event type: ' + e.type + '<br>Target: ' + e.target.tagName + '<br>Timestamp: ' + e.timeStamp;
+                            });
+                        </script>
+                    </div>
+                </div>
+
+                <!-- preventDefault -->
+                <div class="item-card">
+                    <div class="item-name">preventDefault()</div>
+                    <div class="item-desc">Prevents default action.</div>
+                    <div class="item-example">event.preventDefault()</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <a href="https://example.com" id="preventLink">This link won't work</a>
+                        <button class="btn small" onclick="document.getElementById('preventLink').addEventListener('click', function(e) { e.preventDefault(); alert('Default prevented!'); })">Prevent Link</button>
+                        <p><small>Click the link then "Prevent Link" button to see effect</small></p>
+                    </div>
+                </div>
+
+                <!-- stopPropagation -->
+                <div class="item-card">
+                    <div class="item-name">stopPropagation()</div>
+                    <div class="item-desc">Stops event bubbling.</div>
+                    <div class="item-example">event.stopPropagation()</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <div style="padding: 20px; background: #ffcccc;" id="outerDiv">
+                            Outer DIV
+                            <div style="padding: 20px; background: #ccffcc;" id="innerDiv">
+                                Inner DIV (click)
+                            </div>
+                        </div>
+                        <p id="propOutput"></p>
+                        <button class="btn small" onclick="document.getElementById('outerDiv').addEventListener('click', function() { document.getElementById('propOutput').innerHTML += 'Outer clicked! '; }); document.getElementById('innerDiv').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('propOutput').innerHTML += 'Inner clicked only! '; });">Enable stopPropagation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. WINDOW OBJECT -->
+        <section class="category-card">
+            <h2 class="category-title">🪟 13. Window Object</h2>
+            
+            <div class="items-grid">
+                <!-- alert -->
+                <div class="item-card">
+                    <div class="item-name">alert()</div>
+                    <div class="item-desc">Shows alert dialog.</div>
+                    <div class="item-example">alert('Hello!')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="alert('This is an alert!')">Show Alert</button>
+                    </div>
+                </div>
+
+                <!-- confirm -->
+                <div class="item-card">
+                    <div class="item-name">confirm()</div>
+                    <div class="item-desc">Shows confirmation dialog.</div>
+                    <div class="item-example">confirm('Are you sure?')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let result = confirm('Are you sure?'); document.getElementById('confirmOutput').innerHTML = 'You clicked: ' + (result ? 'OK' : 'Cancel');">Show Confirm</button>
+                        <div id="confirmOutput" class="demo-output">Click to see result</div>
+                    </div>
+                </div>
+
+                <!-- prompt -->
+                <div class="item-card">
+                    <div class="item-name">prompt()</div>
+                    <div class="item-desc">Shows input prompt.</div>
+                    <div class="item-example">prompt('Enter name:', 'John')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="let name = prompt('Enter your name:', 'John'); document.getElementById('promptOutput').innerHTML = 'Hello, ' + (name || 'stranger') + '!';">Show Prompt</button>
+                        <div id="promptOutput" class="demo-output">Click to enter name</div>
+                    </div>
+                </div>
+
+                <!-- setTimeout -->
+                <div class="item-card">
+                    <div class="item-name">setTimeout()</div>
+                    <div class="item-desc">Executes after delay.</div>
+                    <div class="item-example">setTimeout(() => alert('Done'), 1000)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('timeoutOutput').innerHTML = 'Waiting...'; setTimeout(() => document.getElementById('timeoutOutput').innerHTML = 'Done! (after 2 seconds)', 2000);">Start Timer</button>
+                        <div id="timeoutOutput" class="demo-output">Click to start timer</div>
+                    </div>
+                </div>
+
+                <!-- setInterval / clearInterval -->
+                <div class="item-card">
+                    <div class="item-name">setInterval() / clearInterval()</div>
+                    <div class="item-desc">Repeated execution.</div>
+                    <div class="item-example">let id = setInterval(func, 1000); clearInterval(id)</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <p id="intervalDisplay">0</p>
+                        <button class="btn small" onclick="if(window.intervalId) clearInterval(window.intervalId); window.counter = 0; window.intervalId = setInterval(() => { window.counter++; document.getElementById('intervalDisplay').innerHTML = window.counter; }, 500);">Start Counter</button>
+                        <button class="btn small" onclick="if(window.intervalId) { clearInterval(window.intervalId); document.getElementById('intervalDisplay').innerHTML = 'Stopped'; }">Stop Counter</button>
+                    </div>
+                </div>
+
+                <!-- localStorage -->
+                <div class="item-card">
+                    <div class="item-name">localStorage</div>
+                    <div class="item-desc">Persistent storage.</div>
+                    <div class="item-example">localStorage.setItem('key', 'value')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="storageInput" placeholder="Enter text to save">
+                        <button class="btn small" onclick="localStorage.setItem('demoData', document.getElementById('storageInput').value); document.getElementById('storageOutput').innerHTML = 'Saved: ' + localStorage.getItem('demoData');">Save</button>
+                        <button class="btn small" onclick="document.getElementById('storageOutput').innerHTML = 'Retrieved: ' + localStorage.getItem('demoData');">Load</button>
+                        <button class="btn small" onclick="localStorage.removeItem('demoData'); document.getElementById('storageOutput').innerHTML = 'Cleared';">Clear</button>
+                        <div id="storageOutput" class="demo-output">Enter text and save</div>
+                    </div>
+                </div>
+
+                <!-- sessionStorage -->
+                <div class="item-card">
+                    <div class="item-name">sessionStorage</div>
+                    <div class="item-desc">Session-only storage.</div>
+                    <div class="item-example">sessionStorage.setItem('temp', 'value')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="sessionInput" placeholder="Enter temp data">
+                        <button class="btn small" onclick="sessionStorage.setItem('sessionDemo', document.getElementById('sessionInput').value); document.getElementById('sessionOutput').innerHTML = 'Saved for this session: ' + sessionStorage.getItem('sessionDemo');">Save</button>
+                        <button class="btn small" onclick="document.getElementById('sessionOutput').innerHTML = 'Retrieved: ' + sessionStorage.getItem('sessionDemo');">Load</button>
+                        <div id="sessionOutput" class="demo-output">Data clears when tab closes</div>
+                    </div>
+                </div>
+
+                <!-- location -->
+                <div class="item-card">
+                    <div class="item-name">window.location</div>
+                    <div class="item-desc">URL information.</div>
+                    <div class="item-example">location.href, location.reload()</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('locationOutput').innerHTML = 'Current URL: ' + location.href + '<br>Hostname: ' + location.hostname + '<br>Path: ' + location.pathname;">Get Location Info</button>
+                        <div id="locationOutput" class="demo-output">Click to see URL info</div>
+                    </div>
+                </div>
+
+                <!-- history -->
+                <div class="item-card">
+                    <div class="item-name">history</div>
+                    <div class="item-desc">Browser history.</div>
+                    <div class="item-example">history.back(), history.forward()</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="alert('Go back: history.back() would navigate back'); // history.back()">Back</button>
+                        <button class="btn small" onclick="alert('Go forward: history.forward() would navigate forward'); // history.forward()">Forward</button>
+                    </div>
+                </div>
+
+                <!-- navigator -->
+                <div class="item-card">
+                    <div class="item-name">navigator</div>
+                    <div class="item-desc">Browser information.</div>
+                    <div class="item-example">navigator.userAgent</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="document.getElementById('navOutput').innerHTML = 'User Agent: ' + navigator.userAgent + '<br>Language: ' + navigator.language + '<br>Platform: ' + navigator.platform + '<br>Online: ' + navigator.onLine;">Get Browser Info</button>
+                        <div id="navOutput" class="demo-output">Click to see browser info</div>
+                    </div>
+                </div>
+
+                <!-- console -->
+                <div class="item-card">
+                    <div class="item-name">console</div>
+                    <div class="item-desc">Debugging output.</div>
+                    <div class="item-example">console.log('message')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <button class="btn small" onclick="console.log('Regular log'); console.info('Info message'); console.warn('Warning!'); console.error('Error!'); console.table([{name:'John', age:30}, {name:'Jane', age:25}]); document.getElementById('consoleOutput').innerHTML = 'Check the browser console (F12) to see output!'">Show Console Output</button>
+                        <div id="consoleOutput" class="demo-output">Click to see console messages</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. ERROR HANDLING -->
+        <section class="category-card">
+            <h2 class="category-title">⚠️ 14. Error Handling</h2>
+            
+            <div class="items-grid">
+                <!-- try / catch / finally -->
+                <div class="item-card">
+                    <div class="item-name">try / catch / finally</div>
+                    <div class="item-desc">Error handling blocks.</div>
+                    <div class="item-example">try { riskyCode() } catch(e) { handleError }</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="text" id="errorInput" value="parseInt('hello')">
+                        <button class="btn small" onclick="try { let result = eval(document.getElementById('errorInput').value); document.getElementById('errorOutput').innerHTML = 'Success: ' + result; } catch(e) { document.getElementById('errorOutput').innerHTML = 'Error caught: ' + e.message; } finally { document.getElementById('errorOutput').innerHTML += '<br>Finally block always runs'; }">Run Risky Code</button>
+                        <div id="errorOutput" class="demo-output">Click to test error handling</div>
+                    </div>
+                </div>
+
+                <!-- throw -->
+                <div class="item-card">
+                    <div class="item-name">throw</div>
+                    <div class="item-desc">Throws custom error.</div>
+                    <div class="item-example">throw new Error('message')</div>
+                    <div class="live-demo">
+                        <div class="demo-title">🎯 Live Demo</div>
+                        <input type="number" id="throwInput" value="5">
+                        <button class="btn small" onclick="try { let num = document.getElementById('throwInput').value; if(num < 10) throw new Error('Number too small!'); document.getElementById('throwOutput').innerHTML = 'Number is valid'; } catch(e) { document.getElementById('throwOutput').innerHTML = 'Error: ' + e.message; }">Validate Number</button>
+                        <div id="throwOutput" class="demo-output">Enter a number >= 10</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15. COMPLETE CONNECTION TO HTML & CSS -->
+        <section class="category-card">
+            <h2 class="category-title">🔗 15. Connected to HTML & CSS Tutorials</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-name">← HTML Tutorial</div>
+                    <div class="item-desc">Learn HTML structure and tags</div>
+                    <a href="html-tutorial.html" class="btn">Go to HTML Tutorial</a>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">← CSS Tutorial</div>
+                    <div class="item-desc">Learn CSS styling and selectors</div>
+                    <a href="css-tutorial.html" class="btn">Go to CSS Tutorial</a>
+                </div>
+                
+                <div class="item-card">
+                    <div class="item-name">Complete Web Trio</div>
+                    <div class="item-desc">HTML (structure) + CSS (style) + JavaScript (behavior)</div>
+                    <div class="item-example">
+                        &lt;!-- HTML --&gt;<br>
+                        &lt;button id="myBtn"&gt;Click&lt;/button&gt;<br><br>
+                        
+                        /* CSS */<br>
+                        button { color: blue; }<br><br>
+                        
+                        // JavaScript<br>
+                        document.getElementById('myBtn')<br>
+                        .addEventListener('click', () => alert('Hello!'));
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL NOTE -->
+        <section class="category-card">
+            <h2 class="category-title">🎓 Summary</h2>
+            <div class="note">
+                <strong>This tutorial covers:</strong><br><br>
+                ✅ <strong>Global Functions:</strong> parseInt(), parseFloat(), isNaN(), encodeURI(), etc.<br>
+                ✅ <strong>Number Methods:</strong> toFixed(), toPrecision(), Number.isInteger(), etc.<br>
+                ✅ <strong>String Methods:</strong> length, toUpperCase(), slice(), replace(), split(), etc.<br>
+                ✅ <strong>Array Methods:</strong> push(), pop(), map(), filter(), reduce(), find(), etc.<br>
+                ✅ <strong>Math Object:</strong> random(), round(), max(), sin(), pow(), etc.<br>
+                ✅ <strong>Date Object:</strong> getFullYear(), toLocaleDateString(), getTime(), etc.<br>
+                ✅ <strong>JSON:</strong> stringify(), parse()<br>
+                ✅ <strong>Map/Set:</strong> set(), get(), add(), has()<br>
+                ✅ <strong>Promise:</strong> then(), catch(), all(), race()<br>
+                ✅ <strong>DOM Methods:</strong> getElementById(), querySelector(), createElement(), etc.<br>
+                ✅ <strong>Event Methods:</strong> addEventListener(), preventDefault()<br>
+                ✅ <strong>Window Object:</strong> alert(), setTimeout(), localStorage(), etc.<br>
+                ✅ <strong>Error Handling:</strong> try/catch, throw<br><br>
+                
+                <strong>All with LIVE interactive examples!</strong>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 Complete JavaScript Tutorial | Connected to HTML & CSS Tutorials</p>
+        <p style="margin-top: 1rem;">
+            <a href="html-tutorial.html" style="color: #f5576c;">← HTML Tutorial</a> | 
+            <a href="css-tutorial.html" style="color: #f5576c;">← CSS Tutorial</a> |
+            <a href="#global" style="color: #f5576c;">Global</a> |
+            <a href="#strings" style="color: #f5576c;">Strings</a> |
+            <a href="#arrays" style="color: #f5576c;">Arrays</a> |
+            <a href="#dom" style="color: #f5576c;">DOM</a>
+        </p>
+    </footer>
+</body>
+</html>

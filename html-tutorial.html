@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete HTML Tags Tutorial - All Tags Explained</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tag-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tag-section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .tag-category {
+            margin-bottom: 2rem;
+        }
+        
+        .tag-category h3 {
+            color: #764ba2;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .tag-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .tag-name {
+            background: #667eea;
+            color: white;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tag-description {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .example-box {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .example-box pre {
+            color: #a8ff60;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .demo-output {
+            background: #e9ecef;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .demo-output h4 {
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        
+        .output-content {
+            background: white;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+        
+        .badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+       <!-- ===== NEW NAVIGATION BAR - ADD THIS ===== -->
+    <nav style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem 2rem; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+            <div style="color: white; font-size: 1.8rem; font-weight: bold;">HTML Mastery</div>
+            <div>
+                <a href="css-tutorial.html" style="color: white; text-decoration: none; padding: 0.8rem 1.5rem; background: rgba(255,255,255,0.2); border-radius: 25px; font-weight: bold; transition: all 0.3s;">🎨 Learn CSS →</a>
+                <a href="javascript-tutorial.html" style="color: white; text-decoration: none; padding: 0.8rem 1.5rem; background: rgba(255,255,255,0.2); border-radius: 25px; font-weight: bold; transition: all 0.3s; margin-left: 10px;">⚡ Learn JS →</a>
+            </div>
+        </div>
+    </nav>
+    <header>
+        <h1>📚 Complete HTML Tags Tutorial</h1>
+        <p>Every HTML tag explained with examples | Last Updated: 2024</p>
+    </header>
+
+    <div class="container">
+        <!-- 1. DOCUMENT STRUCTURE TAGS -->
+        <section class="tag-section" id="document-structure">
+            <h2>📄 1. Document Structure Tags</h2>
+            
+            <div class="tag-category">
+                <div class="tag-card">
+                    <span class="tag-name">&lt;!DOCTYPE html&gt;</span>
+                    <p class="tag-description">Declares the document type and HTML version. Must be the very first thing in your HTML document.</p>
+                    <div class="example-box">
+                        <pre>&lt;!DOCTYPE html&gt;</pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <span class="tag-name">&lt;html&gt;</span>
+                    <p class="tag-description">The root element of an HTML document. All other elements must be descendants of this element.</p>
+                    <div class="example-box">
+                        <pre>&lt;html lang="en"&gt;
+    All content goes here
+&lt;/html&gt;</pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <span class="tag-name">&lt;head&gt;</span>
+                    <p class="tag-description">Contains machine-readable information (metadata) about the document.</p>
+                    <div class="example-box">
+                        <pre>&lt;head&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</pre>
+                    </div>
+                </div>
+
+                <div class="tag-card">
+                    <span class="tag-name">&lt;body&gt;</span>
+                    <p class="tag-description">Contains all the visible content of an HTML document.</p>
+                    <div class="example-box">
+                        <pre>&lt;body&gt;
+    &lt;h1&gt;Hello World!&lt;/h1&gt;
+    &lt;p&gt;This is visible content.&lt;/p&gt;
+&lt;/body&gt;</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. METADATA TAGS -->
+        <section class="tag-section" id="metadata">
+            <h2>📋 2. Metadata Tags</h2>
+            
+            <div class="tag-card">
+                <span class="tag-name">&lt;title&gt;</span>
+                <p class="tag-description">Defines the document's title that appears in the browser tab.</p>
+                <div class="example-box">
+                    <pre>&lt;title&gt;My Awesome Website - Home&lt;/title&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        The browser tab shows: "My Awesome Website - Home"
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;base&gt;</span>
+                <p class="tag-description">Specifies the base URL for all relative URLs in the document.</p>
+                <div class="example-box">
+                    <pre>&lt;head&gt;
+    &lt;base href="https://www.example.com/images/"&gt;
+    &lt;!-- This will load from https://www.example.com/images/pic.jpg --&gt;
+    &lt;img src="pic.jpg"&gt;
+&lt;/head&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;link&gt;</span>
+                <p class="tag-description">Links external resources like CSS files, favicons, etc.</p>
+                <div class="example-box">
+                    <pre>&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
+&lt;link rel="canonical" href="https://example.com/page"&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;meta&gt;</span>
+                <p class="tag-description">Provides metadata such as character set, description, keywords, viewport settings.</p>
+                <div class="example-box">
+                    <pre>&lt;meta charset="UTF-8"&gt;
+&lt;meta name="description" content="Learn HTML with examples"&gt;
+&lt;meta name="keywords" content="HTML, tutorial, web development"&gt;
+&lt;meta name="author" content="John Doe"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;meta http-equiv="refresh" content="30"&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;style&gt;</span>
+                <p class="tag-description">Contains internal CSS styles for the document.</p>
+                <div class="example-box">
+                    <pre>&lt;style&gt;
+    body {
+        background-color: lightblue;
+        font-family: Arial, sans-serif;
+    }
+    h1 {
+        color: navy;
+    }
+&lt;/style&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HEADING TAGS -->
+        <section class="tag-section" id="headings">
+            <h2>🔤 3. Heading Tags</h2>
+            
+            <div class="tag-card">
+                <span class="tag-name">&lt;h1&gt; to &lt;h6&gt;</span>
+                <p class="tag-description">Define HTML headings. &lt;h1&gt; is the most important, &lt;h6&gt; is the least important.</p>
+                <div class="example-box">
+                    <pre>&lt;h1&gt;Main Heading (Most Important)&lt;/h1&gt;
+&lt;h2&gt;Section Heading&lt;/h2&gt;
+&lt;h3&gt;Sub-section Heading&lt;/h3&gt;
+&lt;h4&gt;Minor Heading&lt;/h4&gt;
+&lt;h5&gt;Small Heading&lt;/h5&gt;
+&lt;h6&gt;Smallest Heading (Least Important)&lt;/h6&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <h1 style="font-size: 2em; margin: 0.5rem 0;">Main Heading</h1>
+                        <h2 style="font-size: 1.5em; margin: 0.5rem 0;">Section Heading</h2>
+                        <h3 style="font-size: 1.17em; margin: 0.5rem 0;">Sub-section Heading</h3>
+                        <h4 style="font-size: 1em; margin: 0.5rem 0;">Minor Heading</h4>
+                        <h5 style="font-size: 0.83em; margin: 0.5rem 0;">Small Heading</h5>
+                        <h6 style="font-size: 0.67em; margin: 0.5rem 0;">Smallest Heading</h6>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;hgroup&gt;</span>
+                <p class="tag-description">Groups a heading with related subheadings.</p>
+                <div class="example-box">
+                    <pre>&lt;hgroup&gt;
+    &lt;h1&gt;Welcome to My Blog&lt;/h1&gt;
+    &lt;h2&gt;Thoughts and tutorials on web development&lt;/h2&gt;
+&lt;/hgroup&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <h1 style="font-size: 2em; margin: 0.5rem 0;">Welcome to My Blog</h1>
+                        <h2 style="font-size: 1.5em; margin: 0.5rem 0; color: #666;">Thoughts and tutorials on web development</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TEXT CONTENT TAGS -->
+        <section class="tag-section" id="text-content">
+            <h2>📝 4. Text Content Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;p&gt;</span>
+                <p class="tag-description">Defines a paragraph.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;This is a paragraph of text. It can contain multiple sentences and will automatically wrap.&lt;/p&gt;
+&lt;p&gt;This is another paragraph with a line break.&lt;br&gt;This text appears on a new line.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>This is a paragraph of text. It can contain multiple sentences and will automatically wrap.</p>
+                        <p>This is another paragraph with a line break.<br>This text appears on a new line.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;br&gt;</span>
+                <p class="tag-description">Inserts a single line break.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;First line&lt;br&gt;Second line&lt;br&gt;Third line&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        First line<br>Second line<br>Third line
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;hr&gt;</span>
+                <p class="tag-description">Creates a horizontal rule (thematic break).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Section 1 content&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Section 2 content&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>Section 1 content</p>
+                        <hr style="border: 1px solid #ccc;">
+                        <p>Section 2 content</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;pre&gt;</span>
+                <p class="tag-description">Defines preformatted text (preserves spaces and line breaks).</p>
+                <div class="example-box">
+                    <pre>&lt;pre&gt;
+    Line 1:    Indented text
+    Line 2:    More    spaces
+    Line 3: 
+        Multiple lines
+        with formatting
+&lt;/pre&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <pre style="background: #f4f4f4; padding: 1rem;">
+    Line 1:    Indented text
+    Line 2:    More    spaces
+    Line 3: 
+        Multiple lines
+        with formatting
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;div&gt;</span>
+                <p class="tag-description">A block-level container for grouping elements.</p>
+                <div class="example-box">
+                    <pre>&lt;div class="container"&gt;
+    &lt;h2&gt;Section Title&lt;/h2&gt;
+    &lt;p&gt;Some content in this section.&lt;/p&gt;
+&lt;/div&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;span&gt;</span>
+                <p class="tag-description">An inline container for grouping text.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;This is &lt;span style="color: red;"&gt;red text&lt;/span&gt; in a paragraph.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>This is <span style="color: red;">red text</span> in a paragraph.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FORMATTING TAGS -->
+        <section class="tag-section" id="formatting">
+            <h2>🎨 5. Text Formatting Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;b&gt;</span>
+                <p class="tag-description">Bold text (for stylistic offset).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;This is &lt;b&gt;bold text&lt;/b&gt; in a paragraph.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>This is <b>bold text</b> in a paragraph.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;strong&gt;</span>
+                <p class="tag-description">Important text (usually displayed as bold).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;strong&gt;Warning!&lt;/strong&gt; This is very important.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><strong>Warning!</strong> This is very important.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;i&gt;</span>
+                <p class="tag-description">Italic text (for technical terms, phrases, etc.).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;The &lt;i&gt;Titanic&lt;/i&gt; was a famous ship.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>The <i>Titanic</i> was a famous ship.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;em&gt;</span>
+                <p class="tag-description">Emphasized text (usually displayed as italic).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;I &lt;em&gt;love&lt;/em&gt; web development!&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>I <em>love</em> web development!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;mark&gt;</span>
+                <p class="tag-description">Highlighted text (marked text).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Don't forget to &lt;mark&gt;study HTML&lt;/mark&gt; today!&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>Don't forget to <mark style="background-color: yellow;">study HTML</mark> today!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;small&gt;</span>
+                <p class="tag-description">Makes text smaller (for side comments, fine print).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Regular text &lt;small&gt;smaller text&lt;/small&gt;&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>Regular text <small>smaller text</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;del&gt;</span>
+                <p class="tag-description">Deleted text (strikethrough).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Original price: &lt;del&gt;$100&lt;/del&gt; Now: $80&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>Original price: <del>$100</del> Now: $80</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;ins&gt;</span>
+                <p class="tag-description">Inserted text (usually underlined).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;My favorite color is &lt;ins&gt;blue&lt;/ins&gt;.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>My favorite color is <ins style="text-decoration: underline;">blue</ins>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;sub&gt;</span>
+                <p class="tag-description">Subscript text.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;O is water.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>H<sub>2</sub>O is water.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;sup&gt;</span>
+                <p class="tag-description">Superscript text.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;E = mc&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>E = mc<sup>2</sup></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;u&gt;</span>
+                <p class="tag-description">Underlined text (for misspelled words or proper names).</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;This is &lt;u&gt;underlined&lt;/u&gt; text.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>This is <u>underlined</u> text.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. QUOTATION AND CITATION TAGS -->
+        <section class="tag-section" id="quotation">
+            <h2>💬 6. Quotation and Citation Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;blockquote&gt;</span>
+                <p class="tag-description">Defines a section that is quoted from another source (block-level).</p>
+                <div class="example-box">
+                    <pre>&lt;blockquote cite="https://example.com"&gt;
+    This is a long quote from another source. It is indented and styled differently.
+    It can span multiple lines.
+&lt;/blockquote&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <blockquote style="border-left: 4px solid #ccc; padding-left: 1rem; margin: 1rem 0;">
+                            This is a long quote from another source. It is indented and styled differently.
+                            It can span multiple lines.
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;q&gt;</span>
+                <p class="tag-description">Defines a short inline quotation.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;As Shakespeare said, &lt;q&gt;To be or not to be&lt;/q&gt;.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>As Shakespeare said, <q>To be or not to be</q>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;cite&gt;</span>
+                <p class="tag-description">Defines the title of a creative work.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;cite&gt;The Mona Lisa&lt;/cite&gt; is in the Louvre.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><cite style="font-style: italic;">The Mona Lisa</cite> is in the Louvre.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;abbr&gt;</span>
+                <p class="tag-description">Defines an abbreviation or acronym.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt; is easy to learn.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><abbr title="HyperText Markup Language" style="text-decoration: underline dotted;">HTML</abbr> is easy to learn.</p>
+                        <small>(Hover over HTML to see the full form)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;address&gt;</span>
+                <p class="tag-description">Defines contact information for the author/owner.</p>
+                <div class="example-box">
+                    <pre>&lt;address&gt;
+    Written by &lt;a href="mailto:john@example.com"&gt;John Doe&lt;/a&gt;&lt;br&gt;
+    Visit us at:&lt;br&gt;
+    123 Main Street&lt;br&gt;
+    New York, NY 10001
+&lt;/address&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <address style="font-style: normal;">
+                            Written by <a href="mailto:john@example.com">John Doe</a><br>
+                            Visit us at:<br>
+                            123 Main Street<br>
+                            New York, NY 10001
+                        </address>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. LIST TAGS -->
+        <section class="tag-section" id="lists">
+            <h2>📋 7. List Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;ul&gt;</span>
+                <p class="tag-description">Defines an unordered (bulleted) list.</p>
+                <div class="example-box">
+                    <pre>&lt;ul&gt;
+    &lt;li&gt;Apples&lt;/li&gt;
+    &lt;li&gt;Bananas&lt;/li&gt;
+    &lt;li&gt;Oranges&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <ul style="margin-left: 2rem;">
+                            <li>Apples</li>
+                            <li>Bananas</li>
+                            <li>Oranges</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;ol&gt;</span>
+                <p class="tag-description">Defines an ordered (numbered) list.</p>
+                <div class="example-box">
+                    <pre>&lt;ol&gt;
+    &lt;li&gt;First step&lt;/li&gt;
+    &lt;li&gt;Second step&lt;/li&gt;
+    &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <ol style="margin-left: 2rem;">
+                            <li>First step</li>
+                            <li>Second step</li>
+                            <li>Third step</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;li&gt;</span>
+                <p class="tag-description">Defines a list item (used in &lt;ul&gt; or &lt;ol&gt;).</p>
+                <div class="example-box">
+                    <pre>&lt;ul&gt;
+    &lt;li&gt;List item 1&lt;/li&gt;
+    &lt;li&gt;List item 2&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;dl&gt;</span>
+                <p class="tag-description">Defines a description list.</p>
+                <div class="example-box">
+                    <pre>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <dl>
+                            <dt style="font-weight: bold;">HTML</dt>
+                            <dd style="margin-left: 2rem;">HyperText Markup Language</dd>
+                            <dt style="font-weight: bold;">CSS</dt>
+                            <dd style="margin-left: 2rem;">Cascading Style Sheets</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;dt&gt;</span>
+                <p class="tag-description">Defines a term/name in a description list.</p>
+                <div class="example-box">
+                    <pre>&lt;dl&gt;
+    &lt;dt&gt;Term&lt;/dt&gt;
+    &lt;dd&gt;Description&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;dd&gt;</span>
+                <p class="tag-description">Defines a description of a term in a description list.</p>
+                <div class="example-box">
+                    <pre>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;menu&gt;</span>
+                <p class="tag-description">A semantic alternative to &lt;ul&gt;, representing a menu of commands.</p>
+                <div class="example-box">
+                    <pre>&lt;menu&gt;
+    &lt;li&gt;&lt;button&gt;Copy&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button&gt;Paste&lt;/button&gt;&lt;/li&gt;
+&lt;/menu&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <menu style="margin-left: 2rem; list-style-type: none;">
+                            <li><button style="padding: 0.5rem 1rem;">Copy</button></li>
+                            <li><button style="padding: 0.5rem 1rem;">Paste</button></li>
+                        </menu>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. LINK AND ANCHOR TAGS -->
+        <section class="tag-section" id="links">
+            <h2>🔗 8. Link and Anchor Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;a&gt;</span>
+                <p class="tag-description">Creates a hyperlink to other pages, files, or locations.</p>
+                <div class="example-box">
+                    <pre>&lt;a href="https://www.google.com"&gt;Visit Google&lt;/a&gt;
+&lt;a href="#section2"&gt;Go to Section 2&lt;/a&gt;
+&lt;a href="mailto:someone@example.com"&gt;Send Email&lt;/a&gt;
+&lt;a href="document.pdf" download&gt;Download PDF&lt;/a&gt;
+&lt;a href="page.html" target="_blank"&gt;Open in new tab&lt;/a&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><a href="#">Visit Google</a> (example link)</p>
+                        <p><a href="#">Go to Section 2</a> (anchor link)</p>
+                        <p><a href="#">Send Email</a> (mailto link)</p>
+                        <p><a href="#">Download PDF</a> (download link)</p>
+                        <p><a href="#" target="_blank">Open in new tab</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. IMAGE AND MULTIMEDIA TAGS -->
+        <section class="tag-section" id="multimedia">
+            <h2>🖼️ 9. Image and Multimedia Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;img&gt;</span>
+                <p class="tag-description">Embeds an image in the document.</p>
+                <div class="example-box">
+                    <pre>&lt;img src="image.jpg" alt="Description of image" width="300" height="200"&gt;
+&lt;img src="photo.png" alt="Profile picture" loading="lazy"&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <div style="background: #eee; padding: 2rem; text-align: center;">
+                            [Image Placeholder - 300x200]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;figure&gt;</span>
+                <p class="tag-description">Specifies self-contained content like illustrations, diagrams, photos.</p>
+                <div class="example-box">
+                    <pre>&lt;figure&gt;
+    &lt;img src="chart.jpg" alt="Sales chart"&gt;
+    &lt;figcaption&gt;Fig.1 - Monthly sales data for 2024&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <figure>
+                            <div style="background: #eee; padding: 2rem; text-align: center;">[Chart Image]</div>
+                            <figcaption style="font-style: italic; margin-top: 0.5rem;">Fig.1 - Monthly sales data for 2024</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;figcaption&gt;</span>
+                <p class="tag-description">Defines a caption for a &lt;figure&gt; element.</p>
+                <div class="example-box">
+                    <pre>&lt;figure&gt;
+    &lt;img src="image.jpg" alt="Sunset"&gt;
+    &lt;figcaption&gt;Beautiful sunset at the beach&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;picture&gt;</span>
+                <p class="tag-description">Container for multiple image sources (responsive images).</p>
+                <div class="example-box">
+                    <pre>&lt;picture&gt;
+    &lt;source srcset="image-large.jpg" media="(min-width: 800px)"&gt;
+    &lt;source srcset="image-medium.jpg" media="(min-width: 400px)"&gt;
+    &lt;img src="image-small.jpg" alt="Responsive image"&gt;
+&lt;/picture&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;audio&gt;</span>
+                <p class="tag-description">Embeds sound content.</p>
+                <div class="example-box">
+                    <pre>&lt;audio controls&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+    &lt;source src="music.ogg" type="audio/ogg"&gt;
+    Your browser does not support the audio element.
+&lt;/audio&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <audio controls>
+                            <source src="#" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p><small>Audio player with controls</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;video&gt;</span>
+                <p class="tag-description">Embeds video content.</p>
+                <div class="example-box">
+                    <pre>&lt;video width="320" height="240" controls&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+    &lt;source src="movie.ogg" type="video/ogg"&gt;
+    &lt;track src="subtitles.vtt" kind="subtitles" srclang="en" label="English"&gt;
+    Your browser does not support the video tag.
+&lt;/video&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <video width="320" height="240" controls>
+                            <source src="#" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <p><small>Video player with controls</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;source&gt;</span>
+                <p class="tag-description">Specifies multiple media resources for &lt;picture&gt;, &lt;audio&gt;, or &lt;video&gt;.</p>
+                <div class="example-box">
+                    <pre>&lt;video controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+&lt;/video&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;track&gt;</span>
+                <p class="tag-description">Adds text tracks to &lt;video&gt; or &lt;audio&gt; (subtitles, captions).</p>
+                <div class="example-box">
+                    <pre>&lt;video controls&gt;
+    &lt;source src="movie.mp4" type="video/mp4"&gt;
+    &lt;track src="subtitles_en.vtt" kind="subtitles" srclang="en" label="English"&gt;
+&lt;/video&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;iframe&gt;</span>
+                <p class="tag-description">Embeds another HTML page within the current page.</p>
+                <div class="example-box">
+                    <pre>&lt;iframe src="https://www.example.com" width="600" height="400"&gt;
+    &lt;p&gt;Your browser does not support iframes.&lt;/p&gt;
+&lt;/iframe&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <iframe src="#" width="100%" height="200" style="border: 1px solid #ccc;">
+                            <p>Your browser does not support iframes.</p>
+                        </iframe>
+                        <p><small>Embedded iframe (placeholder)</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;canvas&gt;</span>
+                <p class="tag-description">Used to draw graphics via JavaScript.</p>
+                <div class="example-box">
+                    <pre>&lt;canvas id="myCanvas" width="200" height="100"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+    var canvas = document.getElementById('myCanvas');
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'blue';
+    ctx.fillRect(10, 10, 150, 50);
+&lt;/script&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <canvas id="myCanvas" width="200" height="100" style="border:1px solid #000;"></canvas>
+                        <script>
+                            var canvas = document.getElementById('myCanvas');
+                            var ctx = canvas.getContext('2d');
+                            ctx.fillStyle = 'blue';
+                            ctx.fillRect(10, 10, 150, 50);
+                        </script>
+                        <p><small>Blue rectangle drawn on canvas</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;svg&gt;</span>
+                <p class="tag-description">Container for SVG (Scalable Vector Graphics).</p>
+                <div class="example-box">
+                    <pre>&lt;svg width="100" height="100"&gt;
+    &lt;circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" /&gt;
+&lt;/svg&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <svg width="100" height="100">
+                            <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+                        </svg>
+                        <p><small>SVG circle</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;map&gt;</span>
+                <p class="tag-description">Defines an image map (clickable areas).</p>
+                <div class="example-box">
+                    <pre>&lt;img src="planets.jpg" usemap="#planetmap"&gt;
+&lt;map name="planetmap"&gt;
+    &lt;area shape="circle" coords="100,100,50" href="mercury.htm" alt="Mercury"&gt;
+    &lt;area shape="rect" coords="200,50,300,150" href="venus.htm" alt="Venus"&gt;
+&lt;/map&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;area&gt;</span>
+                <p class="tag-description">Defines a clickable area inside an image map.</p>
+                <div class="example-box">
+                    <pre>&lt;area shape="circle" coords="50,50,30" href="link.html" alt="Clickable area"&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;embed&gt;</span>
+                <p class="tag-description">Embeds external content or plugin.</p>
+                <div class="example-box">
+                    <pre>&lt;embed src="file.pdf" type="application/pdf" width="600" height="400"&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;object&gt;</span>
+                <p class="tag-description">Embeds an external resource (like PDF, Flash, image).</p>
+                <div class="example-box">
+                    <pre>&lt;object data="movie.swf" type="application/x-shockwave-flash" width="400" height="300"&gt;
+    &lt;param name="quality" value="high"&gt;
+&lt;/object&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;param&gt;</span>
+                <p class="tag-description">Defines parameters for an &lt;object&gt; element.</p>
+                <div class="example-box">
+                    <pre>&lt;object data="video.swf"&gt;
+    &lt;param name="autoplay" value="true"&gt;
+    &lt;param name="loop" value="false"&gt;
+&lt;/object&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. TABLE TAGS -->
+        <section class="tag-section" id="tables">
+            <h2>📊 10. Table Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;table&gt;</span>
+                <p class="tag-description">Defines a table.</p>
+                <div class="example-box">
+                    <pre>&lt;table border="1"&gt;
+    &lt;caption&gt;Monthly Savings&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Month&lt;/th&gt;
+            &lt;th&gt;Savings&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;January&lt;/td&gt;
+            &lt;td&gt;$100&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;February&lt;/td&gt;
+            &lt;td&gt;$150&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Total&lt;/td&gt;
+            &lt;td&gt;$250&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <table border="1" style="border-collapse: collapse; width: 100%;">
+                            <caption style="font-weight: bold;">Monthly Savings</caption>
+                            <thead style="background: #f0f0f0;">
+                                <tr>
+                                    <th style="padding: 0.5rem;">Month</th>
+                                    <th style="padding: 0.5rem;">Savings</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="padding: 0.5rem;">January</td>
+                                    <td style="padding: 0.5rem;">$100</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.5rem;">February</td>
+                                    <td style="padding: 0.5rem;">$150</td>
+                                </tr>
+                            </tbody>
+                            <tfoot style="background: #f9f9f9;">
+                                <tr>
+                                    <td style="padding: 0.5rem;"><strong>Total</strong></td>
+                                    <td style="padding: 0.5rem;"><strong>$250</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;caption&gt;</span>
+                <p class="tag-description">Defines a table caption.</p>
+                <div class="example-box">
+                    <pre>&lt;table&gt;
+    &lt;caption&gt;Student Grades&lt;/caption&gt;
+    ...
+&lt;/table&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;thead&gt;</span>
+                <p class="tag-description">Groups header content in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;thead&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Header 1&lt;/th&gt;
+        &lt;th&gt;Header 2&lt;/th&gt;
+    &lt;/tr&gt;
+&lt;/thead&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;tbody&gt;</span>
+                <p class="tag-description">Groups body content in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;tbody&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Data 1&lt;/td&gt;
+        &lt;td&gt;Data 2&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/tbody&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;tfoot&gt;</span>
+                <p class="tag-description">Groups footer content in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;tfoot&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Total&lt;/td&gt;
+        &lt;td&gt;$100&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/tfoot&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;tr&gt;</span>
+                <p class="tag-description">Defines a row in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;tr&gt;
+    &lt;td&gt;Cell 1&lt;/td&gt;
+    &lt;td&gt;Cell 2&lt;/td&gt;
+&lt;/tr&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;th&gt;</span>
+                <p class="tag-description">Defines a header cell in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;th scope="col"&gt;Column Name&lt;/th&gt;
+&lt;th scope="row"&gt;Row Name&lt;/th&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;td&gt;</span>
+                <p class="tag-description">Defines a standard cell in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;td&gt;Data&lt;/td&gt;
+&lt;td colspan="2"&gt;Spans two columns&lt;/td&gt;
+&lt;td rowspan="2"&gt;Spans two rows&lt;/td&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;col&gt;</span>
+                <p class="tag-description">Specifies column properties for each column in a &lt;colgroup&gt;.</p>
+                <div class="example-box">
+                    <pre>&lt;colgroup&gt;
+    &lt;col style="background-color: yellow"&gt;
+    &lt;col style="background-color: green"&gt;
+    &lt;col span="2" style="background-color: red"&gt;
+&lt;/colgroup&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;colgroup&gt;</span>
+                <p class="tag-description">Specifies a group of columns in a table.</p>
+                <div class="example-box">
+                    <pre>&lt;colgroup&gt;
+    &lt;col span="2" style="background: #f0f0f0"&gt;
+    &lt;col style="background: #e0e0e0"&gt;
+&lt;/colgroup&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. FORM TAGS -->
+        <section class="tag-section" id="forms">
+            <h2>📝 11. Form Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;form&gt;</span>
+                <p class="tag-description">Defines an HTML form for user input.</p>
+                <div class="example-box">
+                    <pre>&lt;form action="/submit-form" method="post"&gt;
+    &lt;!-- form elements go here --&gt;
+&lt;/form&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;input&gt;</span>
+                <p class="tag-description">Defines an input control (most versatile form element).</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Text input --&gt;
+&lt;input type="text" name="username" placeholder="Enter username"&gt;
+
+&lt;!-- Password --&gt;
+&lt;input type="password" name="password"&gt;
+
+&lt;!-- Email --&gt;
+&lt;input type="email" name="email" required&gt;
+
+&lt;!-- Number --&gt;
+&lt;input type="number" name="age" min="18" max="100"&gt;
+
+&lt;!-- Date --&gt;
+&lt;input type="date" name="birthday"&gt;
+
+&lt;!-- Checkbox --&gt;
+&lt;input type="checkbox" name="subscribe" value="newsletter"&gt; Subscribe
+
+&lt;!-- Radio --&gt;
+&lt;input type="radio" name="gender" value="male"&gt; Male
+&lt;input type="radio" name="gender" value="female"&gt; Female
+
+&lt;!-- File upload --&gt;
+&lt;input type="file" name="profile-pic" accept="image/*"&gt;
+
+&lt;!-- Range slider --&gt;
+&lt;input type="range" name="volume" min="0" max="100"&gt;
+
+&lt;!-- Color picker --&gt;
+&lt;input type="color" name="favcolor"&gt;
+
+&lt;!-- Hidden input --&gt;
+&lt;input type="hidden" name="user-id" value="12345"&gt;
+
+&lt;!-- Submit button --&gt;
+&lt;input type="submit" value="Send Form"&gt;
+
+&lt;!-- Reset button --&gt;
+&lt;input type="reset" value="Clear Form"&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <form onsubmit="return false;">
+                            <p><input type="text" placeholder="Enter username"></p>
+                            <p><input type="password" placeholder="Password"></p>
+                            <p><input type="email" placeholder="Email"></p>
+                            <p><input type="number" placeholder="Age" min="18" max="100"></p>
+                            <p><input type="date"></p>
+                            <p><input type="checkbox"> Subscribe to newsletter</p>
+                            <p><input type="radio" name="gender"> Male
+                            <input type="radio" name="gender"> Female</p>
+                            <p><input type="file"></p>
+                            <p><input type="range" min="0" max="100"></p>
+                            <p><input type="color"></p>
+                            <p><input type="submit" value="Send Form">
+                            <input type="reset" value="Clear Form"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;label&gt;</span>
+                <p class="tag-description">Defines a label for an input element.</p>
+                <div class="example-box">
+                    <pre>&lt;label for="username"&gt;Username:&lt;/label&gt;
+&lt;input type="text" id="username" name="username"&gt;
+
+&lt;!-- Clicking the label focuses the input --&gt;
+&lt;label&gt;
+    &lt;input type="checkbox" name="terms"&gt; I accept the terms
+&lt;/label&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <label for="demo-username">Username:</label>
+                        <input type="text" id="demo-username" placeholder="Enter username"><br><br>
+                        <label>
+                            <input type="checkbox"> I accept the terms
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;textarea&gt;</span>
+                <p class="tag-description">Defines a multiline text input.</p>
+                <div class="example-box">
+                    <pre>&lt;textarea name="message" rows="4" cols="50" placeholder="Enter your message here..."&gt;&lt;/textarea&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <textarea rows="4" cols="50" placeholder="Enter your message here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;button&gt;</span>
+                <p class="tag-description">Defines a clickable button.</p>
+                <div class="example-box">
+                    <pre>&lt;button type="button" onclick="alert('Hello!')"&gt;Click Me&lt;/button&gt;
+&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;
+&lt;button disabled&gt;Disabled Button&lt;/button&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <button type="button" onclick="alert('Hello!')">Click Me</button>
+                        <button type="submit">Submit Form</button>
+                        <button type="reset">Reset Form</button>
+                        <button disabled>Disabled Button</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;select&gt;</span>
+                <p class="tag-description">Defines a dropdown list.</p>
+                <div class="example-box">
+                    <pre>&lt;select name="country"&gt;
+    &lt;option value=""&gt;-- Select your country --&lt;/option&gt;
+    &lt;option value="us"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+    &lt;option value="ca" selected&gt;Canada&lt;/option&gt;
+    &lt;option value="au"&gt;Australia&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Multiple selection --&gt;
+&lt;select name="colors" multiple size="3"&gt;
+    &lt;option value="red"&gt;Red&lt;/option&gt;
+    &lt;option value="green"&gt;Green&lt;/option&gt;
+    &lt;option value="blue"&gt;Blue&lt;/option&gt;
+    &lt;option value="yellow"&gt;Yellow&lt;/option&gt;
+&lt;/select&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <select>
+                            <option>-- Select your country --</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                            <option selected>Canada</option>
+                            <option>Australia</option>
+                        </select>
+                        <br><br>
+                        <select multiple size="3">
+                            <option>Red</option>
+                            <option>Green</option>
+                            <option>Blue</option>
+                            <option>Yellow</option>
+                        </select>
+                        <p><small>Hold Ctrl/Cmd to select multiple</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;option&gt;</span>
+                <p class="tag-description">Defines an option in a dropdown list.</p>
+                <div class="example-box">
+                    <pre>&lt;option value="us"&gt;United States&lt;/option&gt;
+&lt;option value="uk" selected&gt;United Kingdom&lt;/option&gt;
+&lt;option value="ca" disabled&gt;Canada (disabled)&lt;/option&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;optgroup&gt;</span>
+                <p class="tag-description">Groups related options in a dropdown.</p>
+                <div class="example-box">
+                    <pre>&lt;select&gt;
+    &lt;optgroup label="Fruits"&gt;
+        &lt;option value="apple"&gt;Apple&lt;/option&gt;
+        &lt;option value="banana"&gt;Banana&lt;/option&gt;
+    &lt;/optgroup&gt;
+    &lt;optgroup label="Vegetables"&gt;
+        &lt;option value="carrot"&gt;Carrot&lt;/option&gt;
+        &lt;option value="broccoli"&gt;Broccoli&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <select>
+                            <optgroup label="Fruits">
+                                <option>Apple</option>
+                                <option>Banana</option>
+                            </optgroup>
+                            <optgroup label="Vegetables">
+                                <option>Carrot</option>
+                                <option>Broccoli</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;fieldset&gt;</span>
+                <p class="tag-description">Groups related elements in a form.</p>
+                <div class="example-box">
+                    <pre>&lt;fieldset&gt;
+    &lt;legend&gt;Personal Information&lt;/legend&gt;
+    &lt;label&gt;Name: &lt;input type="text" name="name"&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;label&gt;Email: &lt;input type="email" name="email"&gt;&lt;/label&gt;
+&lt;/fieldset&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <fieldset style="padding: 1rem;">
+                            <legend style="font-weight: bold;">Personal Information</legend>
+                            <label>Name: <input type="text" name="name"></label><br><br>
+                            <label>Email: <input type="email" name="email"></label>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;legend&gt;</span>
+                <p class="tag-description">Defines a caption for a &lt;fieldset&gt;.</p>
+                <div class="example-box">
+                    <pre>&lt;fieldset&gt;
+    &lt;legend&gt;Contact Details&lt;/legend&gt;
+    ...
+&lt;/fieldset&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;datalist&gt;</span>
+                <p class="tag-description">Specifies a list of pre-defined options for input (autocomplete).</p>
+                <div class="example-box">
+                    <pre>&lt;input list="browsers" name="browser"&gt;
+&lt;datalist id="browsers"&gt;
+    &lt;option value="Chrome"&gt;
+    &lt;option value="Firefox"&gt;
+    &lt;option value="Edge"&gt;
+    &lt;option value="Safari"&gt;
+    &lt;option value="Opera"&gt;
+&lt;/datalist&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <input list="demo-browsers" placeholder="Type or select">
+                        <datalist id="demo-browsers">
+                            <option value="Chrome">
+                            <option value="Firefox">
+                            <option value="Edge">
+                            <option value="Safari">
+                            <option value="Opera">
+                        </datalist>
+                        <p><small>Start typing to see suggestions</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;output&gt;</span>
+                <p class="tag-description">Represents the result of a calculation.</p>
+                <div class="example-box">
+                    <pre>&lt;form oninput="result.value=parseInt(a.value)+parseInt(b.value)"&gt;
+    &lt;input type="range" id="a" value="50"&gt; +
+    &lt;input type="number" id="b" value="25"&gt; =
+    &lt;output name="result" for="a b"&gt;75&lt;/output&gt;
+&lt;/form&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <form oninput="demoResult.value=parseInt(demoA.value)+parseInt(demoB.value)">
+                            <input type="range" id="demoA" value="50"> +
+                            <input type="number" id="demoB" value="25"> =
+                            <output name="demoResult" for="demoA demoB">75</output>
+                        </form>
+                        <p><small>Move slider or change number to see calculation</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;progress&gt;</span>
+                <p class="tag-description">Represents the progress of a task.</p>
+                <div class="example-box">
+                    <pre>&lt;label for="file"&gt;File progress:&lt;/label&gt;
+&lt;progress id="file" value="32" max="100"&gt; 32% &lt;/progress&gt;
+
+&lt;!-- Indeterminate progress --&gt;
+&lt;progress&gt;&lt;/progress&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <label>File progress:</label>
+                        <progress value="32" max="100"> 32% </progress>
+                        <br><br>
+                        <label>Loading:</label>
+                        <progress></progress>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;meter&gt;</span>
+                <p class="tag-description">Defines a scalar measurement within a known range (gauge).</p>
+                <div class="example-box">
+                    <pre>&lt;label for="disk"&gt;Disk usage:&lt;/label&gt;
+&lt;meter id="disk" value="0.6" min="0" max="1"&gt;60%&lt;/meter&gt;
+
+&lt;meter value="0.8" min="0" max="1" low="0.3" high="0.7" optimum="0.5"&gt;80%&lt;/meter&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <label>Disk usage:</label>
+                        <meter value="0.6" min="0" max="1">60%</meter>
+                        <br><br>
+                        <meter value="0.8" min="0" max="1" low="0.3" high="0.7" optimum="0.5">80%</meter>
+                        <meter value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="0.5">20%</meter>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. SECTIONING AND LAYOUT TAGS -->
+        <section class="tag-section" id="sectioning">
+            <h2>🏗️ 12. Sectioning and Layout Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;header&gt;</span>
+                <p class="tag-description">Represents introductory content or a group of navigational aids.</p>
+                <div class="example-box">
+                    <pre>&lt;header&gt;
+    &lt;h1&gt;Website Title&lt;/h1&gt;
+    &lt;nav&gt;
+        &lt;a href="/"&gt;Home&lt;/a&gt; |
+        &lt;a href="/about"&gt;About&lt;/a&gt; |
+        &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;nav&gt;</span>
+                <p class="tag-description">Defines a set of navigation links.</p>
+                <div class="example-box">
+                    <pre>&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/products"&gt;Products&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <nav style="background: #f0f0f0; padding: 1rem;">
+                            <ul style="list-style: none; display: flex; gap: 1rem;">
+                                <li><a href="#">Home</a></li>
+                                <li><a href="#">Products</a></li>
+                                <li><a href="#">Services</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;main&gt;</span>
+                <p class="tag-description">Specifies the main content of the document.</p>
+                <div class="example-box">
+                    <pre>&lt;main&gt;
+    &lt;h1&gt;Most Important Heading&lt;/h1&gt;
+    &lt;p&gt;This is the main content of the page.&lt;/p&gt;
+&lt;/main&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;section&gt;</span>
+                <p class="tag-description">Defines a section in a document.</p>
+                <div class="example-box">
+                    <pre>&lt;section&gt;
+    &lt;h2&gt;About Us&lt;/h2&gt;
+    &lt;p&gt;We are a company that...&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+    &lt;h2&gt;Our Services&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Web Development&lt;/li&gt;
+        &lt;li&gt;App Design&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/section&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;article&gt;</span>
+                <p class="tag-description">Defines independent, self-contained content.</p>
+                <div class="example-box">
+                    <pre>&lt;article&gt;
+    &lt;h2&gt;Blog Post Title&lt;/h2&gt;
+    &lt;p&gt;Published on &lt;time datetime="2024-01-15"&gt;January 15, 2024&lt;/time&gt;&lt;/p&gt;
+    &lt;p&gt;Article content goes here...&lt;/p&gt;
+&lt;/article&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <article style="border: 1px solid #ddd; padding: 1rem; border-radius: 5px;">
+                            <h2 style="margin-top: 0;">Blog Post Title</h2>
+                            <p><small>Published on January 15, 2024</small></p>
+                            <p>Article content goes here...</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;aside&gt;</span>
+                <p class="tag-description">Defines content aside from the main content (like a sidebar).</p>
+                <div class="example-box">
+                    <pre>&lt;aside&gt;
+    &lt;h3&gt;Related Articles&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Article 1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Article 2&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/aside&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <aside style="background: #f9f9f9; padding: 1rem; border-left: 4px solid #667eea;">
+                            <h3 style="margin-top: 0;">Related Articles</h3>
+                            <ul style="margin-bottom: 0;">
+                                <li><a href="#">Article 1</a></li>
+                                <li><a href="#">Article 2</a></li>
+                            </ul>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;footer&gt;</span>
+                <p class="tag-description">Defines a footer for a document or section.</p>
+                <div class="example-box">
+                    <pre>&lt;footer&gt;
+    &lt;p&gt;&copy; 2024 My Website. All rights reserved.&lt;/p&gt;
+    &lt;address&gt;Contact: &lt;a href="mailto:info@example.com"&gt;info@example.com&lt;/a&gt;&lt;/address&gt;
+&lt;/footer&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <footer style="background: #333; color: white; padding: 1rem; text-align: center;">
+                            <p>© 2024 My Website. All rights reserved.</p>
+                            <address style="color: #ccc;">Contact: <a href="#" style="color: #667eea;">info@example.com</a></address>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;search&gt;</span>
+                <p class="tag-description">Represents a set of controls for performing a search.</p>
+                <div class="example-box">
+                    <pre>&lt;search&gt;
+    &lt;form action="/search"&gt;
+        &lt;input type="search" name="q" placeholder="Search..."&gt;
+        &lt;button type="submit"&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/search&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <search>
+                            <form action="#" style="display: flex; gap: 0.5rem;">
+                                <input type="search" placeholder="Search...">
+                                <button type="submit">Search</button>
+                            </form>
+                        </search>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. SCRIPTING TAGS -->
+        <section class="tag-section" id="scripting">
+            <h2>⚡ 13. Scripting Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;script&gt;</span>
+                <p class="tag-description">Defines client-side JavaScript.</p>
+                <div class="example-box">
+                    <pre>&lt;script&gt;
+    function showMessage() {
+        alert('Hello, world!');
+    }
+&lt;/script&gt;
+
+&lt;!-- External script --&gt;
+&lt;script src="js/main.js"&gt;&lt;/script&gt;
+
+&lt;!-- Async script --&gt;
+&lt;script src="analytics.js" async&gt;&lt;/script&gt;
+
+&lt;!-- Deferred script --&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;noscript&gt;</span>
+                <p class="tag-description">Defines alternate content for users who have disabled scripts.</p>
+                <div class="example-box">
+                    <pre>&lt;noscript&gt;
+    &lt;div class="warning"&gt;
+        JavaScript is disabled. Please enable it for better experience.
+    &lt;/div&gt;
+&lt;/noscript&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <noscript>
+                            <div style="background: #ffebee; padding: 1rem; border: 1px solid #ef5350;">
+                                JavaScript is disabled. Please enable it for better experience.
+                            </div>
+                        </noscript>
+                        <p><small>This content only shows when JavaScript is disabled</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;template&gt;</span>
+                <p class="tag-description">Holds content that will be cloned and used later with JavaScript.</p>
+                <div class="example-box">
+                    <pre>&lt;template id="card-template"&gt;
+    &lt;div class="card"&gt;
+        &lt;img src="placeholder.jpg" alt="Card image"&gt;
+        &lt;h3&gt;Card Title&lt;/h3&gt;
+        &lt;p&gt;Card description&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+    const template = document.getElementById('card-template');
+    const clone = template.content.cloneNode(true);
+    document.body.appendChild(clone);
+&lt;/script&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. SEMANTIC AND SPECIALIZED TAGS -->
+        <section class="tag-section" id="semantic">
+            <h2>🔤 14. Semantic and Specialized Tags</h2>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;time&gt;</span>
+                <p class="tag-description">Represents a specific time or date.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;The concert starts at &lt;time datetime="2024-07-20T20:00"&gt;8:00 PM on July 20&lt;/time&gt;.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>The concert starts at <time datetime="2024-07-20T20:00">8:00 PM on July 20</time>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;data&gt;</span>
+                <p class="tag-description">Links content with a machine-readable translation.</p>
+                <div class="example-box">
+                    <pre>&lt;ul&gt;
+    &lt;li&gt;&lt;data value="101"&gt;Apple&lt;/data&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;data value="102"&gt;Banana&lt;/data&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;code&gt;</span>
+                <p class="tag-description">Defines a piece of computer code.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;The &lt;code&gt;push()&lt;/code&gt; method adds items to an array.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>The <code style="background: #f4f4f4; padding: 0.2rem 0.4rem;">push()</code> method adds items to an array.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;kbd&gt;</span>
+                <p class="tag-description">Defines keyboard input.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; to copy.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>Press <kbd style="background: #eee; padding: 0.2rem 0.4rem; border: 1px solid #ccc;">Ctrl</kbd> + <kbd style="background: #eee; padding: 0.2rem 0.4rem; border: 1px solid #ccc;">C</kbd> to copy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;samp&gt;</span>
+                <p class="tag-description">Defines sample output from a computer program.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;samp&gt;Error: File not found&lt;/samp&gt;&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><samp style="background: #333; color: #fff; padding: 0.2rem 0.4rem;">Error: File not found</samp></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;var&gt;</span>
+                <p class="tag-description">Defines a variable in programming or math.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;The area of a circle is &lt;var&gt;πr&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p>The area of a circle is <var>πr</var><sup>2</sup></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;dfn&gt;</span>
+                <p class="tag-description">Represents the defining instance of a term.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;dfn&gt;HTML&lt;/dfn&gt; is the standard markup language for web pages.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><dfn style="font-style: italic;">HTML</dfn> is the standard markup language for web pages.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;abbr&gt;</span>
+                <p class="tag-description">Defines an abbreviation or acronym.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;abbr title="World Health Organization"&gt;WHO&lt;/abbr&gt; was founded in 1948.&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><abbr title="World Health Organization" style="text-decoration: underline dotted;">WHO</abbr> was founded in 1948.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;bdi&gt;</span>
+                <p class="tag-description">Isolates text that might be formatted in a different direction.</p>
+                <div class="example-box">
+                    <pre>&lt;ul&gt;
+    &lt;li&gt;User &lt;bdi&gt;أحمد&lt;/bdi&gt;: 100 points&lt;/li&gt;
+    &lt;li&gt;User &lt;bdi&gt;John&lt;/bdi&gt;: 90 points&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <ul>
+                            <li>User <bdi>أحمد</bdi>: 100 points</li>
+                            <li>User <bdi>John</bdi>: 90 points</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;bdo&gt;</span>
+                <p class="tag-description">Overrides the current text direction.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;&lt;bdo dir="rtl"&gt;This text will be right-to-left.&lt;/bdo&gt;&lt;/p&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <p><bdo dir="rtl">This text will be right-to-left.</bdo></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;ruby&gt;</span>
+                <p class="tag-description">Defines ruby annotations (for East Asian typography).</p>
+                <div class="example-box">
+                    <pre>&lt;ruby&gt;
+    漢 &lt;rt&gt;Kan&lt;/rt&gt;
+    字 &lt;rt&gt;ji&lt;/rt&gt;
+&lt;/ruby&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <ruby>
+                            漢 <rt>Kan</rt>
+                            字 <rt>ji</rt>
+                        </ruby>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;rt&gt;</span>
+                <p class="tag-description">Defines the pronunciation of characters in ruby annotations.</p>
+                <div class="example-box">
+                    <pre>&lt;ruby&gt;東 &lt;rt&gt;dong&lt;/rt&gt;&lt;/ruby&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;rp&gt;</span>
+                <p class="tag-description">Defines parentheses for browsers that don't support ruby.</p>
+                <div class="example-box">
+                    <pre>&lt;ruby&gt;
+    漢 &lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;Kan&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+    字 &lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;ji&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;wbr&gt;</span>
+                <p class="tag-description">Defines a possible line-break opportunity.</p>
+                <div class="example-box">
+                    <pre>&lt;p&gt;Thisisaverylongwordthatmightbreak&lt;wbr&gt;atthispointifnecessary.&lt;/p&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15. DEPRECATED TAGS (For Learning Purposes) -->
+        <section class="tag-section" id="deprecated">
+            <h2>⚠️ 15. Deprecated Tags (Do Not Use in Modern HTML)</h2>
+            <div class="note">
+                <strong>Note:</strong> These tags are obsolete and should not be used in modern HTML5. They are included here for historical reference and for understanding older code.
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;font&gt;</span>
+                <p class="tag-description">(Deprecated) Used to specify font, size, and color. Use CSS instead.</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Don't use this --&gt;
+&lt;font size="3" color="red"&gt;This is red text&lt;/font&gt;
+
+&lt;!-- Use this instead --&gt;
+&lt;span style="font-size: 16px; color: red;"&gt;This is red text&lt;/span&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;center&gt;</span>
+                <p class="tag-description">(Deprecated) Centers content. Use CSS text-align or margin instead.</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Don't use this --&gt;
+&lt;center&gt;This text is centered&lt;/center&gt;
+
+&lt;!-- Use this instead --&gt;
+&lt;div style="text-align: center;"&gt;This text is centered&lt;/div&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;marquee&gt;</span>
+                <p class="tag-description">(Deprecated) Creates scrolling text. Use CSS animations instead.</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Don't use this (but it's fun!) --&gt;
+&lt;marquee&gt;This text scrolls&lt;/marquee&gt;</pre>
+                </div>
+                <div class="demo-output">
+                    <h4>📌 Output:</h4>
+                    <div class="output-content">
+                        <marquee style="background: #f0f0f0; padding: 0.5rem;">This text scrolls (deprecated but still works in some browsers)</marquee>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;blink&gt;</span>
+                <p class="tag-description">(Deprecated) Makes text blink. Use CSS animations if needed.</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Don't use this --&gt;
+&lt;blink&gt;This text blinks&lt;/blink&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;acronym&gt;</span>
+                <p class="tag-description">(Deprecated) Defines an acronym. Use &lt;abbr&gt; instead.</p>
+                <div class="example-box">
+                    <pre>&lt;!-- Don't use this --&gt;
+&lt;acronym title="HyperText Markup Language"&gt;HTML&lt;/acronym&gt;
+
+&lt;!-- Use this instead --&gt;
+&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</pre>
+                </div>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;applet&gt;</span>
+                <p class="tag-description">(Deprecated) Embeds Java applets. Use &lt;object&gt; or &lt;embed&gt; instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;basefont&gt;</span>
+                <p class="tag-description">(Deprecated) Sets default font. Use CSS in body instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;big&gt;</span>
+                <p class="tag-description">(Deprecated) Makes text bigger. Use CSS font-size instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;strike&gt;</span>
+                <p class="tag-description">(Deprecated) Strikethrough text. Use &lt;del&gt; or CSS text-decoration instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;tt&gt;</span>
+                <p class="tag-description">(Deprecated) Teletype text. Use &lt;code&gt; or CSS font-family instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;frame&gt;</span>
+                <p class="tag-description">(Deprecated) Defines a frame in a frameset. Frames are obsolete.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;frameset&gt;</span>
+                <p class="tag-description">(Deprecated) Defines a set of frames. Use modern layout techniques instead.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;noframes&gt;</span>
+                <p class="tag-description">(Deprecated) Alternate content for browsers that don't support frames.</p>
+            </div>
+
+            <div class="tag-card">
+                <span class="tag-name">&lt;dir&gt;</span>
+                <p class="tag-description">(Deprecated) Directory list. Use &lt;ul&gt; instead.</p>
+            </div>
+        </section>
+
+        <!-- 16. HTML5 STRUCTURE EXAMPLE -->
+        <section class="tag-section" id="structure-example">
+            <h2>🏠 16. Complete HTML5 Page Structure</h2>
+            <div class="tag-card">
+                <p class="tag-description">Here's how all these tags come together in a complete HTML5 document:</p>
+                <div class="example-box">
+                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My Complete HTML Page&lt;/title&gt;
+    &lt;meta name="description" content="A complete HTML5 page example"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Website Title&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Article Title&lt;/h2&gt;
+            &lt;p&gt;Published on &lt;time datetime="2024-01-15"&gt;January 15, 2024&lt;/time&gt;&lt;/p&gt;
+            &lt;section&gt;
+                &lt;h3&gt;Section 1&lt;/h3&gt;
+                &lt;p&gt;Content with &lt;strong&gt;important&lt;/strong&gt; and &lt;em&gt;emphasized&lt;/em&gt; text.&lt;/p&gt;
+                &lt;figure&gt;
+                    &lt;img src="image.jpg" alt="Description"&gt;
+                    &lt;figcaption&gt;Image caption&lt;/figcaption&gt;
+                &lt;/figure&gt;
+            &lt;/section&gt;
+        &lt;/article&gt;
+
+        &lt;aside&gt;
+            &lt;h3&gt;Related Links&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#"&gt;Link 2&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2024 My Website&lt;/p&gt;
+        &lt;address&gt;Contact: &lt;a href="mailto:info@example.com"&gt;info@example.com&lt;/a&gt;&lt;/address&gt;
+    &lt;/footer&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 17. QUICK REFERENCE TABLE -->
+        <section class="tag-section" id="quick-reference">
+            <h2>📑 17. Quick Reference - Tags by Category</h2>
+            <div class="tag-card">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="padding: 1rem; text-align: left;">Category</th>
+                            <th style="padding: 1rem; text-align: left;">Tags</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Document Structure</td>
+                            <td style="padding: 1rem;">&lt;!DOCTYPE&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Metadata</td>
+                            <td style="padding: 1rem;">&lt;title&gt;, &lt;meta&gt;, &lt;link&gt;, &lt;style&gt;, &lt;base&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Sectioning</td>
+                            <td style="padding: 1rem;">&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;, &lt;h1&gt;-&lt;h6&gt;, &lt;hgroup&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Text Content</td>
+                            <td style="padding: 1rem;">&lt;p&gt;, &lt;div&gt;, &lt;span&gt;, &lt;br&gt;, &lt;hr&gt;, &lt;pre&gt;, &lt;blockquote&gt;, &lt;q&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Formatting</td>
+                            <td style="padding: 1rem;">&lt;b&gt;, &lt;strong&gt;, &lt;i&gt;, &lt;em&gt;, &lt;mark&gt;, &lt;small&gt;, &lt;del&gt;, &lt;ins&gt;, &lt;sub&gt;, &lt;sup&gt;, &lt;u&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Lists</td>
+                            <td style="padding: 1rem;">&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;, &lt;menu&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Links</td>
+                            <td style="padding: 1rem;">&lt;a&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Images & Multimedia</td>
+                            <td style="padding: 1rem;">&lt;img&gt;, &lt;figure&gt;, &lt;figcaption&gt;, &lt;picture&gt;, &lt;audio&gt;, &lt;video&gt;, &lt;source&gt;, &lt;track&gt;, &lt;iframe&gt;, &lt;canvas&gt;, &lt;svg&gt;, &lt;map&gt;, &lt;area&gt;, &lt;embed&gt;, &lt;object&gt;, &lt;param&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Tables</td>
+                            <td style="padding: 1rem;">&lt;table&gt;, &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;, &lt;col&gt;, &lt;colgroup&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Forms</td>
+                            <td style="padding: 1rem;">&lt;form&gt;, &lt;input&gt;, &lt;label&gt;, &lt;textarea&gt;, &lt;button&gt;, &lt;select&gt;, &lt;option&gt;, &lt;optgroup&gt;, &lt;fieldset&gt;, &lt;legend&gt;, &lt;datalist&gt;, &lt;output&gt;, &lt;progress&gt;, &lt;meter&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Scripting</td>
+                            <td style="padding: 1rem;">&lt;script&gt;, &lt;noscript&gt;, &lt;template&gt;</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #ddd;">
+                            <td style="padding: 1rem; font-weight: bold;">Semantic</td>
+                            <td style="padding: 1rem;">&lt;time&gt;, &lt;data&gt;, &lt;code&gt;, &lt;kbd&gt;, &lt;samp&gt;, &lt;var&gt;, &lt;dfn&gt;, &lt;abbr&gt;, &lt;bdi&gt;, &lt;bdo&gt;, &lt;ruby&gt;, &lt;rt&gt;, &lt;rp&gt;, &lt;wbr&gt;</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; font-weight: bold;">Deprecated</td>
+                            <td style="padding: 1rem;">&lt;font&gt;, &lt;center&gt;, &lt;marquee&gt;, &lt;blink&gt;, &lt;acronym&gt;, &lt;applet&gt;, &lt;basefont&gt;, &lt;big&gt;, &lt;strike&gt;, &lt;tt&gt;, &lt;frame&gt;, &lt;frameset&gt;, &lt;noframes&gt;, &lt;dir&gt;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 18. HELPFUL TIPS SECTION -->
+        <section class="tag-section" id="tips">
+            <h2>💡 18. Helpful Tips</h2>
+            <div class="tag-card">
+                <ul style="margin-left: 2rem;">
+                    <li><strong>Always use lowercase tags:</strong> HTML5 is case-insensitive, but lowercase is the standard.</li>
+                    <li><strong>Close all tags:</strong> Even optional closing tags should be closed for consistency.</li>
+                    <li><strong>Use semantic tags:</strong> They improve SEO and accessibility.</li>
+                    <li><strong>Always include alt attributes on images:</strong> Important for accessibility.</li>
+                    <li><strong>Use proper indentation:</strong> Makes code readable and maintainable.</li>
+                    <li><strong>Validate your HTML:</strong> Use W3C validator to check for errors.</li>
+                    <li><strong>Keep learning:</strong> HTML evolves - stay updated with new features.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 Complete HTML Tags Tutorial | All examples are tested and working</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">This tutorial covers all standard HTML tags as of 2024</p>
+         <!-- ===== ADD THIS CONNECTION BUTTON ===== -->
+    <div style="margin-top: 2rem;">
+        <a href="css-tutorial.html" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.2rem;">→ Continue to CSS Tutorial ←</a>
+    </div>
+    <!-- ===== END OF CONNECTION BUTTON ===== -->
+     <!-- ===== ADD THIS CONNECTION BUTTON ===== -->
+    <div style="margin-top: 2rem;">
+        <a href="css-tutorial.html" style="display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 1.2rem;">→ Continue to CSS Tutorial ←</a>
+    </div>
+    <!-- ===== END OF CONNECTION BUTTON ===== -->
+    </footer>
+</body>
+</html>
